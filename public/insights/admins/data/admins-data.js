@@ -1,12 +1,16 @@
 /**
  * Nattandiya Community Group — Admins & Moderators Snapshot Data
  *
+ * `window.ADMINS_PROFILES` maps display names to circular avatars and
+ * Facebook group roles from the attached team screenshots.
+ *
  * Each entry in `window.ADMINS_SNAPSHOTS` is a point-in-time export of the
  * Facebook Group Insights "Admins and Moderators" sheet.
  *
- * IMPORTANT: Do NOT sum multiple snapshots together. Facebook's Admins and
- * Moderators exports contain no explicit start/end window timestamps and
- * separate exports may reflect overlapping rolling windows.
+ * IMPORTANT: Separate exports may reflect overlapping rolling windows because
+ * Facebook's Admins and Moderators sheet contains no explicit start/end window
+ * timestamps. Individual monthly views never sum snapshots; the All-Time section
+ * explicitly sums available snapshots as an approximate combined total.
  */
 window.ADMINS_PROFILES = {
   "Srimal Priyanga": {
@@ -40,13 +44,55 @@ window.ADMINS_PROFILES = {
     topVoice: true
   },
   "Isuru Kaweesha": {
-    avatar: null,
-    groupRole: null,
+    avatar: "./assets/avatars/isuru-kaweesha.png",
+    groupRole: "Moderator",
+    topVoice: false
+  },
+  "Sachini S. Jayasinghe": {
+    avatar: "./assets/avatars/sachini-s-jayasinghe.png",
+    groupRole: "Moderator",
     topVoice: false
   }
 };
 
 window.ADMINS_SNAPSHOTS = [
+  {
+    id: "2026-01-26",
+    snapshotDate: "2026-01-26",
+    sourceFile: "Facebook_Group_Insights_1-26-2026.xlsx",
+    sheetName: "Admins and Moderators",
+    labels: {
+      si: "2026 ජන. 26 වාර්තාව (Snapshot)",
+      ta: "2026 ஜன. 26 நிலைத் தரவு (Snapshot)",
+      en: "Jan 26, 2026 Snapshot"
+    },
+    admins: [
+      {
+        name: "Lihini Tharuka Nikawela",
+        postsApproved: 1049,
+        postsDeclined: 14,
+        postsRemoved: 0,
+        participantsApproved: 0,
+        participantsDeclined: 0
+      },
+      {
+        name: "Sachithra Dilshan",
+        postsApproved: 175,
+        postsDeclined: 2,
+        postsRemoved: 0,
+        participantsApproved: 0,
+        participantsDeclined: 0
+      },
+      {
+        name: "Srimal Priyanga",
+        postsApproved: 103,
+        postsDeclined: 7,
+        postsRemoved: 0,
+        participantsApproved: 0,
+        participantsDeclined: 0
+      }
+    ]
+  },
   {
     id: "2026-11-21",
     snapshotDate: "2026-11-21",
@@ -182,6 +228,14 @@ window.ADMINS_SNAPSHOTS = [
         postsRemoved: 1,
         participantsApproved: 3,
         participantsDeclined: 1
+      },
+      {
+        name: "Sachini S. Jayasinghe",
+        postsApproved: 0,
+        postsDeclined: 0,
+        postsRemoved: 0,
+        participantsApproved: 0,
+        participantsDeclined: 0
       }
     ]
   }

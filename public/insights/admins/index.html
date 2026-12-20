@@ -346,52 +346,6 @@
       </section>
 
       <!-- ===================================================================
-           SECTION 1B: RANKED ADMINS & MODERATORS LEADERBOARD (WITH AVATARS)
-      ==================================================================== -->
-      <section id="adm-ranking-section" aria-labelledby="adm-ranking-heading" class="rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span id="adm-ranking-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
-                Monthly Ranking
-              </span>
-              <span id="adm-ranking-snapshot-pill" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 adm-num-tabular">
-                2026-12-20
-              </span>
-            </div>
-            <h2 id="adm-ranking-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
-              මාසික පරිපාලක සහ නියාමක ශ්‍රේණිගත කිරීම
-            </h2>
-            <p id="adm-ranking-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              සක්‍රීය මාසික වාර්තාව අනුව එක් එක් පරිපාලකවරයාගේ ස්ථානය සහ පෙර වාර්තාවට සාපේක්ෂ වෙනස
-            </p>
-          </div>
-
-          <!-- Rank By Selector -->
-          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-            <span id="adm-rankby-label" class="text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">
-              ශ්‍රේණිගත කිරීම:
-            </span>
-            <div class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700 overflow-x-auto adm-no-scrollbar max-w-full" role="group" aria-label="Rank metric selector">
-              <button type="button" id="adm-rank-btn-totalActions" onclick="admSetRankBy('totalActions')" class="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm whitespace-nowrap">
-                මුළු ක්‍රියාමාර්ග
-              </button>
-              <button type="button" id="adm-rank-btn-postsApproved" onclick="admSetRankBy('postsApproved')" class="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 whitespace-nowrap">
-                පෝස්ට් අනුමත
-              </button>
-              <button type="button" id="adm-rank-btn-participantsApproved" onclick="admSetRankBy('participantsApproved')" class="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 whitespace-nowrap">
-                සාමාජික අනුමත
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div id="adm-ranking-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <!-- Populated dynamically via admRenderRanking() -->
-        </div>
-      </section>
-
-      <!-- ===================================================================
            SECTION 2: TOP OPERATIONAL INSIGHTS (AUTO-COMPUTED & CONSTRUCTIVE)
       ==================================================================== -->
       <section id="adm-insights-section" aria-labelledby="adm-insights-heading" class="rounded-2xl bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white p-5 sm:p-7 shadow-xl border border-emerald-800/40 relative overflow-hidden">
@@ -424,6 +378,62 @@
           <div id="adm-delta-strip" class="hidden mt-4 rounded-xl bg-white/10 border border-white/15 px-4 py-3">
             <!-- Populated dynamically via admRenderInsights() -->
           </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 3: MONTHLY ADMINS & MODERATORS RANKING (WITH AVATARS)
+      ==================================================================== -->
+      <section id="adm-ranking-section" aria-labelledby="adm-ranking-heading" class="rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="adm-ranking-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+                Monthly Ranking
+              </span>
+              <span id="adm-ranking-snapshot-pill" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 adm-num-tabular">
+                2026-12-20
+              </span>
+            </div>
+            <h2 id="adm-ranking-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+              මාසික පරිපාලක සහ නියාමක ශ්‍රේණිගත කිරීම
+            </h2>
+            <p id="adm-ranking-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              සක්‍රීය මාසික වාර්තාව අනුව එක් එක් පරිපාලකවරයාගේ ස්ථානය සහ පෙර වාර්තාවට සාපේක්ෂ වෙනස
+            </p>
+          </div>
+
+          <!-- Rank By Selector -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 shrink-0">
+            <span id="adm-rankby-label" class="text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              ශ්‍රේණිගත කිරීම:
+            </span>
+            <div class="grid grid-cols-3 sm:inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700 w-full sm:w-auto shrink-0" role="group" aria-label="Rank metric selector">
+              <button type="button" id="adm-rank-btn-totalActions" onclick="admSetRankBy('totalActions')" class="min-h-[38px] px-1.5 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold leading-tight transition-all bg-emerald-600 text-white shadow-sm sm:whitespace-nowrap text-center">
+                මුළු ක්‍රියාමාර්ග
+              </button>
+              <button type="button" id="adm-rank-btn-postsApproved" onclick="admSetRankBy('postsApproved')" class="min-h-[38px] px-1.5 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold leading-tight transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 sm:whitespace-nowrap text-center">
+                පෝස්ට් අනුමත
+              </button>
+              <button type="button" id="adm-rank-btn-participantsApproved" onclick="admSetRankBy('participantsApproved')" class="min-h-[38px] px-1.5 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold leading-tight transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 sm:whitespace-nowrap text-center">
+                සාමාජික අනුමත
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selectable Month Snapshot Labels for Monthly Ranking -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <span id="adm-ranking-month-lbl" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
+            මාසික වාර්තාව තෝරන්න:
+          </span>
+          <div id="adm-ranking-months" class="flex flex-wrap items-center gap-1.5">
+            <!-- Populated dynamically via admPopulateSnapshotSelectors() -->
+          </div>
+        </div>
+
+        <div id="adm-ranking-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Populated dynamically via admRenderRanking() -->
         </div>
       </section>
 
@@ -609,6 +619,120 @@
         </div>
       </section>
 
+      <!-- ===================================================================
+           SECTION 6: ALL-TIME COMBINED RESULTS & RANKINGS (ALL MONTHS)
+      ==================================================================== -->
+      <section id="adm-alltime-section" aria-labelledby="adm-alltime-heading" class="rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-6 border border-emerald-200/80 dark:border-emerald-900/60 shadow-sm">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="adm-alltime-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+                All-Time Combined
+              </span>
+              <span id="adm-alltime-snapshots-pill" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 adm-num-tabular">
+                3 Snapshots
+              </span>
+            </div>
+            <h2 id="adm-alltime-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+              සියලුම මාසවල ඒකාබද්ධ ප්‍රතිඵල සහ සමස්ත ශ්‍රේණිගත කිරීම (All-Time)
+            </h2>
+            <p id="adm-alltime-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              පවතින සියලුම මාසික වාර්තා (Snapshots) එකතු කර ගණනය කළ සමස්ත කාර්යසාධනය සහ ස්ථාන
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 w-full xl:w-auto shrink-0">
+            <!-- All-Time Rank Metric Selector -->
+            <div class="grid grid-cols-3 sm:inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700 w-full sm:w-auto shrink-0" role="group" aria-label="All-time rank metric selector">
+              <button type="button" id="adm-alltime-rank-totalActions" onclick="admSetAllTimeRankBy('totalActions')" class="min-h-[38px] px-1.5 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold leading-tight transition-all bg-emerald-600 text-white shadow-sm sm:whitespace-nowrap text-center">
+                මුළු ක්‍රියාමාර්ග
+              </button>
+              <button type="button" id="adm-alltime-rank-postsApproved" onclick="admSetAllTimeRankBy('postsApproved')" class="min-h-[38px] px-1.5 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold leading-tight transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 sm:whitespace-nowrap text-center">
+                පෝස්ට් අනුමත
+              </button>
+              <button type="button" id="adm-alltime-rank-participantsApproved" onclick="admSetAllTimeRankBy('participantsApproved')" class="min-h-[38px] px-1.5 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold leading-tight transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 sm:whitespace-nowrap text-center">
+                සාමාජික අනුමත
+              </button>
+            </div>
+
+            <!-- All-Time Search -->
+            <div class="relative flex-1 sm:flex-initial">
+              <input type="text" id="adm-alltime-search" oninput="admRenderAllTime()" placeholder="සමස්ත වගුවේ සොයන්න..." class="pl-8 pr-3 py-2 sm:py-1.5 rounded-xl text-base sm:text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-48" />
+              <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-slate-400 absolute left-2.5 top-3 sm:top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </div>
+
+            <!-- Export All-Time CSV -->
+            <button type="button" id="adm-alltime-csv-btn" onclick="admExportAllTimeCSV()" class="min-h-[38px] sm:min-h-0 justify-center inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              <span id="adm-alltime-csv-label">All-Time CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- All-Time Summary Strip (4 Metric Pills) -->
+        <div id="adm-alltime-summary" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+          <!-- Populated dynamically via admRenderAllTime() -->
+        </div>
+
+        <!-- Isolated Horizontal Scrollable All-Time Combined Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <thead class="bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200">
+              <tr>
+                <th scope="col" onclick="admSortAllTimeTable('rank')" class="cursor-pointer px-3 py-3 text-center font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-at-col-rank">ස්ථානය</span> <span data-adm-at-sort="rank" class="text-[10px]">↑</span>
+                </th>
+                <th scope="col" onclick="admSortAllTimeTable('name')" class="cursor-pointer px-3.5 py-3 text-left font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-at-col-admin">පරිපාලක (Admin)</span> <span data-adm-at-sort="name" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortAllTimeTable('snapshotCount')" class="cursor-pointer px-3 py-3 text-center font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-at-col-months">වාර්තා</span> <span data-adm-at-sort="snapshotCount" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortAllTimeTable('postsApproved')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-at-col-papp">පෝස්ට් අනුමත</span> <span data-adm-at-sort="postsApproved" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortAllTimeTable('postsDeclined')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-at-col-pdec">පෝස්ට් ප්‍රතික්ෂේප</span> <span data-adm-at-sort="postsDeclined" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortAllTimeTable('postsRemoved')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-at-col-prem">පෝස්ට් ඉවත්</span> <span data-adm-at-sort="postsRemoved" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortAllTimeTable('participantsApproved')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-at-col-mapp">සාමාජික අනුමත</span> <span data-adm-at-sort="participantsApproved" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortAllTimeTable('participantsDeclined')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-at-col-mdec">සාමාජික ප්‍රතික්ෂේප</span> <span data-adm-at-sort="participantsDeclined" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortAllTimeTable('totalActions')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-at-col-total">මුළු ක්‍රියාමාර්ග</span> <span data-adm-at-sort="totalActions" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortAllTimeTable('sharePct')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-at-col-share">දායකත්ව %</span> <span data-adm-at-sort="sharePct" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortAllTimeTable('postDeclineRate')" class="cursor-pointer px-3.5 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-at-col-drate">ප්‍රතික්ෂේප %</span> <span data-adm-at-sort="postDeclineRate" class="text-[10px] opacity-60">↕</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="adm-alltime-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70 bg-white dark:bg-slate-900 adm-num-tabular">
+              <!-- Populated dynamically -->
+            </tbody>
+            <tfoot id="adm-alltime-table-foot" class="bg-slate-50 dark:bg-slate-800/60 font-bold text-slate-900 dark:text-white border-t border-slate-200 dark:border-slate-700 adm-num-tabular">
+              <!-- Populated dynamically -->
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <span id="adm-alltime-row-count">පෙන්වන පේළි ගණන: 9 / 9</span>
+          <span id="adm-alltime-caveat">සටහන: ලබාගත හැකි මාසික වාර්තා 3 (Jan 26 + Nov 21 + Dec 20) එකතු කර සමස්ත අගයන් පෙන්වයි.</span>
+        </div>
+      </section>
+
     </main>
 
     <!-- Footer -->
@@ -739,7 +863,21 @@
         groupRoleAdmin: "Admin",
         groupRoleMod: "Moderator",
         topVoiceLabel: "Top voice",
-        actionsWord: "ක්‍රියාමාර්ග"
+        actionsWord: "ක්‍රියාමාර්ග",
+        rankingMonthLbl: "මාසික වාර්තාව තෝරන්න:",
+        allTimeBadge: "සමස්ත ඒකාබද්ධ වාර්තාව • All-Time",
+        allTimeHeading: "සියලුම මාසවල ඒකාබද්ධ ප්‍රතිඵල සහ සමස්ත ශ්‍රේණිගත කිරීම (All-Time)",
+        allTimeDesc: "පවතින සියලුම මාසික වාර්තා (Snapshots) එකතු කර ගණනය කළ සමස්ත කාර්යසාධනය සහ ස්ථාන",
+        allTimeSearchPlaceholder: "සමස්ත වගුවේ සොයන්න...",
+        allTimeCsv: "All-Time CSV",
+        allTimeColMonths: "වාර්තා",
+        allTimeTotalRow: "සමස්ත මුළු එකතුව (All-Time Combined)",
+        allTimeSnapshotsCount: n => `වාර්තා ${n}ක් ඒකාබද්ධයි`,
+        allTimeCaveat: labels => `සටහන: ලබාගත හැකි වාර්තා (${labels}) එකතු කර සමස්ත අගයන් පෙන්වයි; Facebook rolling windows අතිච්ඡාදනය විය හැක.`,
+        allTimeSumTotal: "සමස්ත මුළු ක්‍රියාමාර්ග",
+        allTimeSumPosts: "සමස්ත පෝස්ට් ක්‍රියාමාර්ග",
+        allTimeSumPart: "සමස්ත සාමාජික ක්‍රියාමාර්ග",
+        allTimeSumDecline: "සමස්ත ප්‍රතික්ෂේප අනුපාතය"
       },
       ta: {
         docTitle: "நாத்தாண்டியா நிர்வாகி & நடுவர் தரவுப் பலகை | Nattandiya Admins Insights",
@@ -843,7 +981,21 @@
         groupRoleAdmin: "Admin",
         groupRoleMod: "Moderator",
         topVoiceLabel: "Top voice",
-        actionsWord: "நடவடிக்கைகள்"
+        actionsWord: "நடவடிக்கைகள்",
+        rankingMonthLbl: "மாதாந்திர அறிக்கையைத் தேர்க:",
+        allTimeBadge: "அனைத்து மாதங்கள் • All-Time",
+        allTimeHeading: "அனைத்து மாதங்களின் ஒட்டுமொத்த முடிவுகள் & தரவரிசை (All-Time)",
+        allTimeDesc: "கிடைக்கக்கூடிய அனைத்து நிலைத் தரவுகளையும் ஒன்றிணைத்த மொத்தச் செயற்பாடும் தரவரிசையும்",
+        allTimeSearchPlaceholder: "ஒட்டுமொத்த அட்டவணையில் தேடுக...",
+        allTimeCsv: "All-Time CSV",
+        allTimeColMonths: "அறிக்கைகள்",
+        allTimeTotalRow: "அனைத்து மாதங்களின் மொத்தம் (All-Time Combined)",
+        allTimeSnapshotsCount: n => `${n} அறிக்கைகள் இணைப்பு`,
+        allTimeCaveat: labels => `குறிப்பு: கிடைக்கக்கூடிய அறிக்கைகள் (${labels}) கூட்டப்பட்டு ஒட்டுமொத்த மதிப்புகள் காட்டப்படுகின்றன; rolling windows ஒன்றாக இருக்கலாம்.`,
+        allTimeSumTotal: "மொத்த நடவடிக்கைகள்",
+        allTimeSumPosts: "மொத்தப் பதிவு நடவடிக்கைகள்",
+        allTimeSumPart: "மொத்த உறுப்பினர் நடவடிக்கைகள்",
+        allTimeSumDecline: "மொத்த நிராகரிப்பு விகிதம்"
       },
       en: {
         docTitle: "Nattandiya Admins & Moderators Insights Dashboard",
@@ -947,7 +1099,21 @@
         groupRoleAdmin: "Admin",
         groupRoleMod: "Moderator",
         topVoiceLabel: "Top voice",
-        actionsWord: "actions"
+        actionsWord: "actions",
+        rankingMonthLbl: "Select monthly report:",
+        allTimeBadge: "All-Time Combined",
+        allTimeHeading: "All-Time Combined Results & Rankings (All Available Months)",
+        allTimeDesc: "Cumulative moderation totals and rankings across every available monthly snapshot",
+        allTimeSearchPlaceholder: "Search all-time ledger...",
+        allTimeCsv: "All-Time CSV",
+        allTimeColMonths: "Reports",
+        allTimeTotalRow: "All-Time Combined Total",
+        allTimeSnapshotsCount: n => `${n} Snapshots Combined`,
+        allTimeCaveat: labels => `Note: Combines available snapshots (${labels}) to represent all-time recorded activity; rolling-window overlap may exist in Facebook exports.`,
+        allTimeSumTotal: "All-Time Total Actions",
+        allTimeSumPosts: "All-Time Post Actions",
+        allTimeSumPart: "All-Time Member Actions",
+        allTimeSumDecline: "Combined Post Decline Rate"
       }
     };
 
@@ -959,6 +1125,9 @@
       rankBy: 'totalActions',
       sortKey: 'rank',
       sortAsc: true,
+      allTimeRankBy: 'totalActions',
+      allTimeSortKey: 'rank',
+      allTimeSortAsc: true,
       previewSnapshots: []
     };
 
@@ -1231,6 +1400,22 @@
       const hasPreview = admState.previewSnapshots.length > 0;
       if (previewBadge) previewBadge.classList.toggle('hidden', !hasPreview);
       if (clearBtn) clearBtn.classList.toggle('hidden', !hasPreview);
+
+      const monthsStrip = document.getElementById('adm-ranking-months');
+      if (monthsStrip) {
+        monthsStrip.innerHTML = list
+          .slice()
+          .reverse()
+          .map(s => {
+            const isSel = s.id === admState.activeSnapshotId;
+            return `<button type="button" onclick="admSelectSnapshot('${admEscapeHtml(s.id)}')" class="min-h-[34px] px-3 py-1 rounded-xl text-xs font-bold border transition whitespace-nowrap ${
+              isSel
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+            }">${admEscapeHtml(admGetSnapshotLabel(s))}</button>`;
+          })
+          .join('');
+      }
     }
 
     function admSetLanguage(lang) {
@@ -1279,6 +1464,7 @@
         'adm-ranking-badge': t.rankingBadge,
         'adm-ranking-heading': t.rankingHeading,
         'adm-ranking-desc': t.rankingDesc,
+        'adm-ranking-month-lbl': t.rankingMonthLbl,
         'adm-rankby-label': t.rankByLabel,
         'adm-rank-btn-totalActions': t.rankByTotal,
         'adm-rank-btn-postsApproved': t.rankByPostsApp,
@@ -1309,6 +1495,24 @@
         'adm-col-total': t.colTotal,
         'adm-col-share': t.colShare,
         'adm-col-drate': t.colDRate,
+        'adm-alltime-badge': t.allTimeBadge,
+        'adm-alltime-heading': t.allTimeHeading,
+        'adm-alltime-desc': t.allTimeDesc,
+        'adm-alltime-csv-label': t.allTimeCsv,
+        'adm-alltime-rank-totalActions': t.rankByTotal,
+        'adm-alltime-rank-postsApproved': t.rankByPostsApp,
+        'adm-alltime-rank-participantsApproved': t.rankByPartApp,
+        'adm-at-col-rank': t.colRank,
+        'adm-at-col-admin': t.colAdmin,
+        'adm-at-col-months': t.allTimeColMonths,
+        'adm-at-col-papp': t.colPApp,
+        'adm-at-col-pdec': t.colPDec,
+        'adm-at-col-prem': t.colPRem,
+        'adm-at-col-mapp': t.colMApp,
+        'adm-at-col-mdec': t.colMDec,
+        'adm-at-col-total': t.colTotal,
+        'adm-at-col-share': t.colShare,
+        'adm-at-col-drate': t.colDRate,
         'adm-footer-tag': t.footerTag,
         'adm-footer-note': t.footerNote
       };
@@ -1320,10 +1524,13 @@
 
       const searchEl = document.getElementById('adm-table-search');
       if (searchEl) searchEl.placeholder = t.searchPlaceholder;
+      const atSearchEl = document.getElementById('adm-alltime-search');
+      if (atSearchEl) atSearchEl.placeholder = t.allTimeSearchPlaceholder;
 
       admPopulateSnapshotSelectors();
       admUpdateCompareButtonUI();
       admUpdateRankByUI();
+      admUpdateAllTimeRankByUI();
       admRenderDashboard();
     }
 
@@ -1333,8 +1540,8 @@
         if (!btn) return;
         const isActive = admState.rankBy === metric;
         btn.className = isActive
-          ? 'min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm whitespace-nowrap'
-          : 'min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
+          ? 'min-h-[38px] px-1.5 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold leading-tight transition-all bg-emerald-600 text-white shadow-sm sm:whitespace-nowrap text-center'
+          : 'min-h-[38px] px-1.5 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold leading-tight transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white sm:whitespace-nowrap text-center';
       });
     }
 
@@ -1469,6 +1676,15 @@
 
     function admSelectSnapshot(id) {
       admState.activeSnapshotId = id;
+      const list = admGetSnapshots();
+      const idx = list.findIndex(s => s.id === id);
+      if (list.length >= 2) {
+        if (idx > 0) {
+          admState.baselineSnapshotId = list[idx - 1].id;
+        } else {
+          admState.baselineSnapshotId = list[1].id;
+        }
+      }
       admPopulateSnapshotSelectors();
       admRenderDashboard();
     }
@@ -2341,6 +2557,340 @@
       admShowToast(ADM_I18N[admState.lang].toastPreviewCleared);
     }
 
+    function admComputeAllTimeMetrics(rankMetric = admState.allTimeRankBy) {
+      const snaps = (Array.isArray(window.ADMINS_SNAPSHOTS) ? window.ADMINS_SNAPSHOTS : [])
+        .slice()
+        .sort((a, b) => String(a.snapshotDate).localeCompare(String(b.snapshotDate)));
+
+      const byAdmin = new Map();
+      const ensureEntry = name => {
+        if (!byAdmin.has(name)) {
+          byAdmin.set(name, {
+            name,
+            postsApproved: 0,
+            postsDeclined: 0,
+            postsRemoved: 0,
+            participantsApproved: 0,
+            participantsDeclined: 0,
+            snapshotIds: new Set()
+          });
+        }
+        return byAdmin.get(name);
+      };
+
+      snaps.forEach(snap => {
+        (snap.admins || []).forEach(a => {
+          const name = String(a.name || '').trim();
+          if (!name) return;
+          const entry = ensureEntry(name);
+          const pa = Number(a.postsApproved) || 0;
+          const pd = Number(a.postsDeclined) || 0;
+          const pr = Number(a.postsRemoved) || 0;
+          const ma = Number(a.participantsApproved) || 0;
+          const md = Number(a.participantsDeclined) || 0;
+          entry.postsApproved += pa;
+          entry.postsDeclined += pd;
+          entry.postsRemoved += pr;
+          entry.participantsApproved += ma;
+          entry.participantsDeclined += md;
+          if (pa + pd + pr + ma + md > 0) {
+            entry.snapshotIds.add(snap.id);
+          }
+        });
+      });
+
+      // Ensure every profile in ADMINS_PROFILES is represented in All-Time roster
+      if (window.ADMINS_PROFILES && typeof window.ADMINS_PROFILES === 'object') {
+        Object.keys(window.ADMINS_PROFILES).forEach(name => ensureEntry(name));
+      }
+
+      const rawRows = Array.from(byAdmin.values()).map(e => {
+        const postActions = e.postsApproved + e.postsDeclined + e.postsRemoved;
+        const participantActions = e.participantsApproved + e.participantsDeclined;
+        const totalActions = postActions + participantActions;
+        const reviewed = e.postsApproved + e.postsDeclined;
+        const postDeclineRate = reviewed > 0 ? (e.postsDeclined / reviewed) * 100 : null;
+        return {
+          name: e.name,
+          snapshotCount: e.snapshotIds.size,
+          postsApproved: e.postsApproved,
+          postsDeclined: e.postsDeclined,
+          postsRemoved: e.postsRemoved,
+          participantsApproved: e.participantsApproved,
+          participantsDeclined: e.participantsDeclined,
+          postActions,
+          participantActions,
+          totalActions,
+          postDeclineRate
+        };
+      });
+
+      const totals = rawRows.reduce(
+        (acc, r) => {
+          acc.postsApproved += r.postsApproved;
+          acc.postsDeclined += r.postsDeclined;
+          acc.postsRemoved += r.postsRemoved;
+          acc.participantsApproved += r.participantsApproved;
+          acc.participantsDeclined += r.participantsDeclined;
+          acc.postActions += r.postActions;
+          acc.participantActions += r.participantActions;
+          acc.totalActions += r.totalActions;
+          return acc;
+        },
+        {
+          postsApproved: 0,
+          postsDeclined: 0,
+          postsRemoved: 0,
+          participantsApproved: 0,
+          participantsDeclined: 0,
+          postActions: 0,
+          participantActions: 0,
+          totalActions: 0
+        }
+      );
+      const totalRev = totals.postsApproved + totals.postsDeclined;
+      totals.postDeclineRate = totalRev > 0 ? (totals.postsDeclined / totalRev) * 100 : 0;
+
+      const metricKey = ['totalActions', 'postsApproved', 'participantsApproved'].includes(rankMetric)
+        ? rankMetric
+        : 'totalActions';
+      const rankedOrder = [...rawRows].sort((a, b) => {
+        if (b[metricKey] !== a[metricKey]) return b[metricKey] - a[metricKey];
+        if (b.totalActions !== a.totalActions) return b.totalActions - a.totalActions;
+        if (b.postsApproved !== a.postsApproved) return b.postsApproved - a.postsApproved;
+        return a.name.localeCompare(b.name);
+      });
+      const rankMap = new Map(rankedOrder.map((r, idx) => [r.name, idx + 1]));
+
+      const t = ADM_I18N[admState.lang];
+      const rows = rawRows.map(r => {
+        const sharePct = totals.totalActions > 0 ? (r.totalActions / totals.totalActions) * 100 : 0;
+        const roleKey = admDeriveRoleKey(r, totals.totalActions);
+        const profile = admGetProfile(r.name);
+        return {
+          ...r,
+          rank: rankMap.get(r.name) || 0,
+          profile,
+          sharePct,
+          roleKey,
+          roleLabel: t.roles[roleKey] || roleKey
+        };
+      });
+
+      return { snaps, rows, totals };
+    }
+
+    function admUpdateAllTimeRankByUI() {
+      ['totalActions', 'postsApproved', 'participantsApproved'].forEach(metric => {
+        const btn = document.getElementById(`adm-alltime-rank-${metric}`);
+        if (!btn) return;
+        const isActive = admState.allTimeRankBy === metric;
+        btn.className = isActive
+          ? 'min-h-[38px] px-1.5 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold leading-tight transition-all bg-emerald-600 text-white shadow-sm sm:whitespace-nowrap text-center'
+          : 'min-h-[38px] px-1.5 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold leading-tight transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white sm:whitespace-nowrap text-center';
+      });
+    }
+
+    function admSetAllTimeRankBy(metric) {
+      if (!['totalActions', 'postsApproved', 'participantsApproved'].includes(metric)) return;
+      admState.allTimeRankBy = metric;
+      admUpdateAllTimeRankByUI();
+      admRenderAllTime();
+    }
+
+    function admSortAllTimeTable(key) {
+      if (admState.allTimeSortKey === key) {
+        admState.allTimeSortAsc = !admState.allTimeSortAsc;
+      } else {
+        admState.allTimeSortKey = key;
+        admState.allTimeSortAsc = key === 'name' || key === 'rank';
+      }
+      document.querySelectorAll('[data-adm-at-sort]').forEach(el => {
+        const k = el.getAttribute('data-adm-at-sort');
+        if (k === admState.allTimeSortKey) {
+          el.textContent = admState.allTimeSortAsc ? '↑' : '↓';
+          el.classList.remove('opacity-60');
+        } else {
+          el.textContent = '↕';
+          el.classList.add('opacity-60');
+        }
+      });
+      admRenderAllTime();
+    }
+
+    function admRenderAllTime() {
+      const tbody = document.getElementById('adm-alltime-table-body');
+      const tfoot = document.getElementById('adm-alltime-table-foot');
+      const sumEl = document.getElementById('adm-alltime-summary');
+      const pillEl = document.getElementById('adm-alltime-snapshots-pill');
+      const countEl = document.getElementById('adm-alltime-row-count');
+      const caveatEl = document.getElementById('adm-alltime-caveat');
+      if (!tbody) return;
+
+      const t = ADM_I18N[admState.lang];
+      const { snaps, rows, totals } = admComputeAllTimeMetrics(admState.allTimeRankBy);
+
+      if (pillEl) {
+        pillEl.textContent = t.allTimeSnapshotsCount(snaps.length);
+      }
+      if (caveatEl) {
+        const snapLabels = snaps.map(s => s.snapshotDate).join(' + ');
+        caveatEl.textContent = t.allTimeCaveat(snapLabels);
+      }
+
+      if (sumEl) {
+        sumEl.innerHTML = `
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5">
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${admEscapeHtml(t.allTimeSumTotal)}</div>
+            <div class="text-lg font-extrabold text-slate-900 dark:text-white adm-num-tabular mt-0.5">${admFmtNum(totals.totalActions)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5">
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${admEscapeHtml(t.allTimeSumPosts)}</div>
+            <div class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 adm-num-tabular mt-0.5">${admFmtNum(totals.postActions)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5">
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${admEscapeHtml(t.allTimeSumPart)}</div>
+            <div class="text-lg font-extrabold text-sky-600 dark:text-sky-400 adm-num-tabular mt-0.5">${admFmtNum(totals.participantActions)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5">
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${admEscapeHtml(t.allTimeSumDecline)}</div>
+            <div class="text-lg font-extrabold text-amber-600 dark:text-amber-400 adm-num-tabular mt-0.5">${admFmtPct(totals.postDeclineRate)}</div>
+          </div>
+        `;
+      }
+
+      const query = (document.getElementById('adm-alltime-search')?.value || '').trim().toLowerCase();
+      const filtered = rows.filter(r => {
+        if (!query) return true;
+        return (
+          r.name.toLowerCase().includes(query) ||
+          r.roleLabel.toLowerCase().includes(query) ||
+          (r.profile?.groupRole || '').toLowerCase().includes(query)
+        );
+      });
+
+      filtered.sort((a, b) => {
+        let valA = a[admState.allTimeSortKey];
+        let valB = b[admState.allTimeSortKey];
+        if (admState.allTimeSortKey === 'postDeclineRate') {
+          valA = valA === null ? -1 : valA;
+          valB = valB === null ? -1 : valB;
+        }
+        if (typeof valA === 'string') {
+          return admState.allTimeSortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return admState.allTimeSortAsc ? valA - valB : valB - valA;
+      });
+
+      tbody.innerHTML = filtered
+        .map(r => {
+          const rankBadge =
+            r.rank === 1 ? '🥇 1' : r.rank === 2 ? '🥈 2' : r.rank === 3 ? '🥉 3' : `${r.rank}`;
+          const groupRoleChip = r.profile?.groupRole
+            ? `<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                r.profile.groupRole === 'Admin'
+                  ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300'
+                  : 'bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300'
+              }">${admEscapeHtml(r.profile.groupRole === 'Admin' ? t.groupRoleAdmin : t.groupRoleMod)}</span>`
+            : '';
+          const topVoiceChip = r.profile?.topVoice
+            ? `<span class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-200/80 text-slate-700 dark:bg-slate-700 dark:text-slate-200">💎</span>`
+            : '';
+          return `
+            <tr class="hover:bg-emerald-50/50 dark:hover:bg-slate-800/60 transition-colors">
+              <td class="px-3 py-2.5 text-center font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap">${rankBadge}</td>
+              <td class="px-3.5 py-2.5 font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                <div class="flex items-center gap-2.5">
+                  ${admRenderAvatar(r.name, 'w-8 h-8', 'text-[10px]')}
+                  <span>${admEscapeHtml(r.name)}${groupRoleChip}${topVoiceChip}</span>
+                </div>
+              </td>
+              <td class="px-3 py-2.5 text-center font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">${r.snapshotCount}/${snaps.length}</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-emerald-700 dark:text-emerald-400">${admFmtNum(r.postsApproved)}</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-amber-700 dark:text-amber-400">${admFmtNum(r.postsDeclined)}</td>
+              <td class="px-3 py-2.5 text-right text-rose-600 dark:text-rose-400">${admFmtNum(r.postsRemoved)}</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-sky-700 dark:text-sky-400">${admFmtNum(r.participantsApproved)}</td>
+              <td class="px-3 py-2.5 text-right text-purple-600 dark:text-purple-400">${admFmtNum(r.participantsDeclined)}</td>
+              <td class="px-3 py-2.5 text-right font-extrabold text-slate-900 dark:text-white">${admFmtNum(r.totalActions)}</td>
+              <td class="px-3 py-2.5 text-right text-slate-600 dark:text-slate-300">${admFmtPct(r.sharePct)}</td>
+              <td class="px-3.5 py-2.5 text-right font-semibold text-slate-700 dark:text-slate-200">${admFmtPct(r.postDeclineRate)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      if (tfoot) {
+        tfoot.innerHTML = `
+          <tr>
+            <td class="px-3.5 py-2.5 whitespace-nowrap" colspan="2">${admEscapeHtml(t.allTimeTotalRow)}</td>
+            <td class="px-3 py-2.5 text-center">${snaps.length}</td>
+            <td class="px-3 py-2.5 text-right text-emerald-700 dark:text-emerald-400">${admFmtNum(totals.postsApproved)}</td>
+            <td class="px-3 py-2.5 text-right text-amber-700 dark:text-amber-400">${admFmtNum(totals.postsDeclined)}</td>
+            <td class="px-3 py-2.5 text-right text-rose-600 dark:text-rose-400">${admFmtNum(totals.postsRemoved)}</td>
+            <td class="px-3 py-2.5 text-right text-sky-700 dark:text-sky-400">${admFmtNum(totals.participantsApproved)}</td>
+            <td class="px-3 py-2.5 text-right text-purple-600 dark:text-purple-400">${admFmtNum(totals.participantsDeclined)}</td>
+            <td class="px-3 py-2.5 text-right">${admFmtNum(totals.totalActions)}</td>
+            <td class="px-3 py-2.5 text-right">100.0%</td>
+            <td class="px-3.5 py-2.5 text-right">${admFmtPct(totals.postDeclineRate)}</td>
+          </tr>
+        `;
+      }
+
+      if (countEl) {
+        countEl.textContent = t.rowsShown(filtered.length, rows.length);
+      }
+    }
+
+    function admExportAllTimeCSV() {
+      const t = ADM_I18N[admState.lang];
+      const { snaps, rows } = admComputeAllTimeMetrics(admState.allTimeRankBy);
+      const escCsv = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const headers = [
+        'Snapshots Combined',
+        'All-Time Rank',
+        'Admin',
+        'Group Role',
+        'Active Reports',
+        'Posts approved',
+        'Posts declined',
+        'Posts removed',
+        'Participants Approved',
+        'Participants Declined',
+        'All-Time Total Actions',
+        'All-Time Share %',
+        'All-Time Post Decline Rate %'
+      ];
+      const rangeStr = snaps.map(s => s.snapshotDate).join(' + ');
+      const sortedRows = [...rows].sort((a, b) => a.rank - b.rank);
+      const lines = sortedRows.map(r => [
+        rangeStr,
+        r.rank,
+        r.name,
+        r.profile?.groupRole || '',
+        `${r.snapshotCount}/${snaps.length}`,
+        r.postsApproved,
+        r.postsDeclined,
+        r.postsRemoved,
+        r.participantsApproved,
+        r.participantsDeclined,
+        r.totalActions,
+        r.sharePct.toFixed(1),
+        r.postDeclineRate === null ? '' : r.postDeclineRate.toFixed(1)
+      ].map(escCsv).join(','));
+
+      const csvBody = '\uFEFF' + [headers.map(escCsv).join(','), ...lines].join('\r\n');
+      const blob = new Blob([csvBody], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Nattandiya_Admins_AllTime_Combined.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      admShowToast(t.toastCsv);
+    }
+
     function admRenderDashboard() {
       const activeSnap = admGetActiveSnapshot();
       if (!activeSnap) return;
@@ -2349,10 +2899,11 @@
       const baselineMetrics = baselineSnap ? admComputeMetrics(baselineSnap) : null;
 
       admRenderKPIs(activeSnap, activeMetrics, baselineSnap, baselineMetrics);
-      admRenderRanking(activeSnap, activeMetrics, baselineSnap, baselineMetrics);
       admRenderInsights(activeSnap, activeMetrics, baselineSnap, baselineMetrics);
+      admRenderRanking(activeSnap, activeMetrics, baselineSnap, baselineMetrics);
       admRenderCharts(activeSnap, activeMetrics, baselineSnap, baselineMetrics);
       admRenderTable();
+      admRenderAllTime();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
