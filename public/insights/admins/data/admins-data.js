@@ -8,6 +8,44 @@
  * Moderators exports contain no explicit start/end window timestamps and
  * separate exports may reflect overlapping rolling windows.
  */
+window.ADMINS_PROFILES = {
+  "Srimal Priyanga": {
+    avatar: "./assets/avatars/srimal-priyanga.png",
+    groupRole: "Admin",
+    topVoice: true
+  },
+  "Lihini Tharuka Nikawela": {
+    avatar: "./assets/avatars/lihini-tharuka-nikawela.png",
+    groupRole: "Admin",
+    topVoice: false
+  },
+  "Roshan Chaminda": {
+    avatar: "./assets/avatars/roshan-chaminda.png",
+    groupRole: "Moderator",
+    topVoice: false
+  },
+  "Udara Sithijaya Silva": {
+    avatar: "./assets/avatars/udara-sithijaya-silva.png",
+    groupRole: "Moderator",
+    topVoice: false
+  },
+  "Shanaka Malinda": {
+    avatar: "./assets/avatars/shanaka-malinda.png",
+    groupRole: "Moderator",
+    topVoice: false
+  },
+  "Nattandiya නාත්තන්ඩිය நாத்தாண்டியா": {
+    avatar: "./assets/avatars/nattandiya-page.png",
+    groupRole: "Admin",
+    topVoice: true
+  },
+  "Isuru Kaweesha": {
+    avatar: null,
+    groupRole: null,
+    topVoice: false
+  }
+};
+
 window.ADMINS_SNAPSHOTS = [
   {
     id: "2026-11-21",

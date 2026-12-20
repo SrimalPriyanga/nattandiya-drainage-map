@@ -346,6 +346,52 @@
       </section>
 
       <!-- ===================================================================
+           SECTION 1B: RANKED ADMINS & MODERATORS LEADERBOARD (WITH AVATARS)
+      ==================================================================== -->
+      <section id="adm-ranking-section" aria-labelledby="adm-ranking-heading" class="rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="adm-ranking-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+                Monthly Ranking
+              </span>
+              <span id="adm-ranking-snapshot-pill" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 adm-num-tabular">
+                2026-12-20
+              </span>
+            </div>
+            <h2 id="adm-ranking-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+              මාසික පරිපාලක සහ නියාමක ශ්‍රේණිගත කිරීම
+            </h2>
+            <p id="adm-ranking-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              සක්‍රීය මාසික වාර්තාව අනුව එක් එක් පරිපාලකවරයාගේ ස්ථානය සහ පෙර වාර්තාවට සාපේක්ෂ වෙනස
+            </p>
+          </div>
+
+          <!-- Rank By Selector -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <span id="adm-rankby-label" class="text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              ශ්‍රේණිගත කිරීම:
+            </span>
+            <div class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700 overflow-x-auto adm-no-scrollbar max-w-full" role="group" aria-label="Rank metric selector">
+              <button type="button" id="adm-rank-btn-totalActions" onclick="admSetRankBy('totalActions')" class="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm whitespace-nowrap">
+                මුළු ක්‍රියාමාර්ග
+              </button>
+              <button type="button" id="adm-rank-btn-postsApproved" onclick="admSetRankBy('postsApproved')" class="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 whitespace-nowrap">
+                පෝස්ට් අනුමත
+              </button>
+              <button type="button" id="adm-rank-btn-participantsApproved" onclick="admSetRankBy('participantsApproved')" class="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 whitespace-nowrap">
+                සාමාජික අනුමත
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="adm-ranking-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Populated dynamically via admRenderRanking() -->
+        </div>
+      </section>
+
+      <!-- ===================================================================
            SECTION 2: TOP OPERATIONAL INSIGHTS (AUTO-COMPUTED & CONSTRUCTIVE)
       ==================================================================== -->
       <section id="adm-insights-section" aria-labelledby="adm-insights-heading" class="rounded-2xl bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white p-5 sm:p-7 shadow-xl border border-emerald-800/40 relative overflow-hidden">
@@ -513,6 +559,9 @@
           <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-xs">
             <thead class="bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200">
               <tr>
+                <th scope="col" onclick="admSortTable('rank')" class="cursor-pointer px-3 py-3 text-center font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-col-rank">#</span> <span data-adm-sort="rank" class="text-[10px]">↑</span>
+                </th>
                 <th scope="col" onclick="admSortTable('name')" class="cursor-pointer px-3.5 py-3 text-left font-bold hover:text-emerald-600 select-none whitespace-nowrap">
                   <span id="adm-col-admin">පරිපාලක (Admin)</span> <span data-adm-sort="name" class="text-[10px] opacity-60">↕</span>
                 </th>
@@ -535,7 +584,7 @@
                   <span id="adm-col-mdec">සාමාජික ප්‍රතික්ෂේප</span> <span data-adm-sort="participantsDeclined" class="text-[10px] opacity-60">↕</span>
                 </th>
                 <th scope="col" onclick="admSortTable('totalActions')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
-                  <span id="adm-col-total">මුළු ක්‍රියාමාර්ග</span> <span data-adm-sort="totalActions" class="text-[10px] opacity-60">↓</span>
+                  <span id="adm-col-total">මුළු ක්‍රියාමාර්ග</span> <span data-adm-sort="totalActions" class="text-[10px] opacity-60">↕</span>
                 </th>
                 <th scope="col" onclick="admSortTable('sharePct')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
                   <span id="adm-col-share">දායකත්ව %</span> <span data-adm-sort="sharePct" class="text-[10px] opacity-60">↕</span>
@@ -676,7 +725,21 @@
         toastXlsxLoaded: "Excel (.xlsx) පෙරදසුන තාවකාලිකව පූරණය විය!",
         toastXlsxError: "Admins and Moderators වගු තීරු හඳුනාගැනීමට නොහැකි විය.",
         toastPreviewCleared: "තාවකාලික පෙරදසුන ඉවත් කරන ලදී.",
-        ppUnit: "pp"
+        ppUnit: "pp",
+        rankingBadge: "මාසික ශ්‍රේණිගත කිරීම",
+        rankingHeading: "මාසික පරිපාලක සහ නියාමක ශ්‍රේණිගත කිරීම",
+        rankingDesc: "සක්‍රීය වාර්තාව අනුව එක් එක් සාමාජිකයාගේ ස්ථානය සහ පෙර වාර්තාවට සාපේක්ෂ වෙනස",
+        rankByLabel: "ශ්‍රේණිගත කිරීම:",
+        rankByTotal: "මුළු ක්‍රියාමාර්ග",
+        rankByPostsApp: "පෝස්ට් අනුමත",
+        rankByPartApp: "සාමාජික අනුමත",
+        colRank: "ස්ථානය",
+        rankNew: "නව",
+        rankSame: "වෙනසක් නැත",
+        groupRoleAdmin: "Admin",
+        groupRoleMod: "Moderator",
+        topVoiceLabel: "Top voice",
+        actionsWord: "ක්‍රියාමාර්ග"
       },
       ta: {
         docTitle: "நாத்தாண்டியா நிர்வாகி & நடுவர் தரவுப் பலகை | Nattandiya Admins Insights",
@@ -766,7 +829,21 @@
         toastXlsxLoaded: "Excel (.xlsx) முன்னோட்டம் தற்காலிகமாக ஏற்றப்பட்டது!",
         toastXlsxError: "'Admins and Moderators' நெடுவரிசைகளை அடையாளம் காண முடியவில்லை.",
         toastPreviewCleared: "தற்காலிக முன்னோட்டம் நீக்கப்பட்டது.",
-        ppUnit: "pp"
+        ppUnit: "pp",
+        rankingBadge: "மாதாந்திர தரவரிசை",
+        rankingHeading: "மாதாந்திர நிர்வாகி & நடுவர் தரவரிசை",
+        rankingDesc: "தற்போதைய நிலைத் தரவின் அடிப்படையில் ஒவ்வொருவரின் தரவரிசையும் முந்தைய தரவுடன் மாற்றமும்",
+        rankByLabel: "தரவரிசை அளவுகோல்:",
+        rankByTotal: "மொத்த நடவடிக்கைகள்",
+        rankByPostsApp: "பதிவு அங்கீகாரம்",
+        rankByPartApp: "உறுப்பினர் அங்கீகாரம்",
+        colRank: "தரம்",
+        rankNew: "புதிய",
+        rankSame: "மாற்றமில்லை",
+        groupRoleAdmin: "Admin",
+        groupRoleMod: "Moderator",
+        topVoiceLabel: "Top voice",
+        actionsWord: "நடவடிக்கைகள்"
       },
       en: {
         docTitle: "Nattandiya Admins & Moderators Insights Dashboard",
@@ -856,7 +933,21 @@
         toastXlsxLoaded: "Local .xlsx preview loaded in memory!",
         toastXlsxError: "Could not detect Admins and Moderators columns in that file.",
         toastPreviewCleared: "Temporary preview cleared.",
-        ppUnit: "pp"
+        ppUnit: "pp",
+        rankingBadge: "Monthly Ranking",
+        rankingHeading: "Monthly Admins & Moderators Ranking",
+        rankingDesc: "Ranked leaderboard for the selected snapshot with profile avatars and rank shift vs. prior export",
+        rankByLabel: "Rank by:",
+        rankByTotal: "Total Actions",
+        rankByPostsApp: "Posts Approved",
+        rankByPartApp: "Members Approved",
+        colRank: "Rank",
+        rankNew: "NEW",
+        rankSame: "No change",
+        groupRoleAdmin: "Admin",
+        groupRoleMod: "Moderator",
+        topVoiceLabel: "Top voice",
+        actionsWord: "actions"
       }
     };
 
@@ -865,8 +956,9 @@
       activeSnapshotId: null,
       baselineSnapshotId: null,
       showCompare: true,
-      sortKey: 'totalActions',
-      sortAsc: false,
+      rankBy: 'totalActions',
+      sortKey: 'rank',
+      sortAsc: true,
       previewSnapshots: []
     };
 
@@ -885,6 +977,37 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function admGetProfile(name) {
+      const profiles = (window.ADMINS_PROFILES && typeof window.ADMINS_PROFILES === 'object') ? window.ADMINS_PROFILES : {};
+      return profiles[name] || { avatar: null, groupRole: null, topVoice: false };
+    }
+
+    function admGetInitials(name) {
+      const words = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return '?';
+      if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+      return (words[0][0] + words[1][0]).toUpperCase();
+    }
+
+    function admRenderAvatar(name, sizeClass = 'w-11 h-11', textClass = 'text-xs') {
+      const profile = admGetProfile(name);
+      const initials = admEscapeHtml(admGetInitials(name));
+      const safeName = admEscapeHtml(name);
+      if (profile.avatar) {
+        return `
+          <span class="relative inline-flex shrink-0 ${sizeClass} rounded-full overflow-hidden ring-2 ring-emerald-500/25 dark:ring-emerald-400/25 bg-slate-200 dark:bg-slate-800">
+            <img src="${admEscapeHtml(profile.avatar)}" alt="${safeName}" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <span class="hidden w-full h-full flex items-center justify-center font-extrabold ${textClass} bg-gradient-to-br from-emerald-600 to-teal-700 text-white">${initials}</span>
+          </span>
+        `;
+      }
+      return `
+        <span class="relative inline-flex shrink-0 items-center justify-center ${sizeClass} rounded-full font-extrabold ${textClass} bg-gradient-to-br from-slate-600 to-slate-800 text-white ring-2 ring-slate-300/60 dark:ring-slate-700" title="${safeName}">
+          ${initials}
+        </span>
+      `;
     }
 
     function admFmtNum(val) {
@@ -950,7 +1073,7 @@
       return 'balancedMod';
     }
 
-    function admComputeMetrics(snapshot) {
+    function admComputeMetrics(snapshot, rankMetric = admState.rankBy) {
       if (!snapshot || !Array.isArray(snapshot.admins)) {
         return {
           rows: [],
@@ -1029,12 +1152,26 @@
       totals.top2Sum = top2Sum;
       totals.top2Names = top2.map(r => r.name);
 
+      const metricKey = ['totalActions', 'postsApproved', 'participantsApproved'].includes(rankMetric)
+        ? rankMetric
+        : 'totalActions';
+      const rankedOrder = [...rawRows].sort((a, b) => {
+        if (b[metricKey] !== a[metricKey]) return b[metricKey] - a[metricKey];
+        if (b.totalActions !== a.totalActions) return b.totalActions - a.totalActions;
+        if (b.postsApproved !== a.postsApproved) return b.postsApproved - a.postsApproved;
+        return a.name.localeCompare(b.name);
+      });
+      const rankMap = new Map(rankedOrder.map((r, idx) => [r.name, idx + 1]));
+
       const t = ADM_I18N[admState.lang];
       const rows = rawRows.map(r => {
         const sharePct = totals.totalActions > 0 ? (r.totalActions / totals.totalActions) * 100 : 0;
         const roleKey = admDeriveRoleKey(r, totals.totalActions);
+        const profile = admGetProfile(r.name);
         return {
           ...r,
+          rank: rankMap.get(r.name) || 0,
+          profile,
           sharePct,
           roleKey,
           roleLabel: t.roles[roleKey] || roleKey
@@ -1139,6 +1276,13 @@
         'adm-kpi-lbl-part-app': t.kpiPartApp,
         'adm-kpi-lbl-part-dec': t.kpiPartDec,
         'adm-kpi-lbl-top2': t.kpiTop2,
+        'adm-ranking-badge': t.rankingBadge,
+        'adm-ranking-heading': t.rankingHeading,
+        'adm-ranking-desc': t.rankingDesc,
+        'adm-rankby-label': t.rankByLabel,
+        'adm-rank-btn-totalActions': t.rankByTotal,
+        'adm-rank-btn-postsApproved': t.rankByPostsApp,
+        'adm-rank-btn-participantsApproved': t.rankByPartApp,
         'adm-insight-badge': t.insightBadge,
         'adm-insights-heading': t.insightHeading,
         'adm-insight-period-lbl': t.insightPeriodLbl,
@@ -1154,6 +1298,7 @@
         'adm-table-title': t.tableTitle,
         'adm-table-desc': t.tableDesc,
         'adm-export-csv-label': t.exportCsv,
+        'adm-col-rank': t.colRank,
         'adm-col-admin': t.colAdmin,
         'adm-col-role': t.colRole,
         'adm-col-papp': t.colPApp,
@@ -1178,7 +1323,148 @@
 
       admPopulateSnapshotSelectors();
       admUpdateCompareButtonUI();
+      admUpdateRankByUI();
       admRenderDashboard();
+    }
+
+    function admUpdateRankByUI() {
+      ['totalActions', 'postsApproved', 'participantsApproved'].forEach(metric => {
+        const btn = document.getElementById(`adm-rank-btn-${metric}`);
+        if (!btn) return;
+        const isActive = admState.rankBy === metric;
+        btn.className = isActive
+          ? 'min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm whitespace-nowrap'
+          : 'min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
+      });
+    }
+
+    function admSetRankBy(metric) {
+      if (!['totalActions', 'postsApproved', 'participantsApproved'].includes(metric)) return;
+      admState.rankBy = metric;
+      admUpdateRankByUI();
+      admRenderDashboard();
+    }
+
+    function admRenderRanking(activeSnap, activeMetrics, baselineSnap, baselineMetrics) {
+      const listEl = document.getElementById('adm-ranking-list');
+      const pillEl = document.getElementById('adm-ranking-snapshot-pill');
+      if (!listEl) return;
+      const t = ADM_I18N[admState.lang];
+
+      if (pillEl) {
+        pillEl.textContent = admGetSnapshotLabel(activeSnap);
+      }
+
+      const metricKey = admState.rankBy;
+      const ranked = [...activeMetrics.rows].sort((a, b) => a.rank - b.rank);
+      const maxMetric = ranked.length ? Math.max(1, ranked[0][metricKey] || 0) : 1;
+
+      const showShift = Boolean(baselineSnap && baselineMetrics && admState.showCompare);
+      const baseRankMap = showShift
+        ? new Map(baselineMetrics.rows.map(r => [r.name, r]))
+        : new Map();
+
+      const metricLabel =
+        metricKey === 'postsApproved'
+          ? t.rankByPostsApp
+          : metricKey === 'participantsApproved'
+            ? t.rankByPartApp
+            : t.rankByTotal;
+
+      listEl.innerHTML = ranked
+        .map(r => {
+          const medal = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : `#${r.rank}`;
+          const isTop3 = r.rank <= 3;
+          const pctBar = r[metricKey] > 0 ? Math.max(4, Math.round((r[metricKey] / maxMetric) * 100)) : 0;
+
+          let shiftHtml = '';
+          if (showShift) {
+            const prev = baseRankMap.get(r.name);
+            if (!prev) {
+              shiftHtml = `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300">${admEscapeHtml(t.rankNew)}</span>`;
+            } else {
+              const rankDiff = prev.rank - r.rank;
+              if (rankDiff > 0) {
+                shiftHtml = `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 adm-num-tabular">▲ +${rankDiff}</span>`;
+              } else if (rankDiff < 0) {
+                shiftHtml = `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300 adm-num-tabular">▼ ${rankDiff}</span>`;
+              } else {
+                shiftHtml = `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400" title="${admEscapeHtml(t.rankSame)}">—</span>`;
+              }
+            }
+          }
+
+          const groupRoleBadge = r.profile?.groupRole
+            ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                r.profile.groupRole === 'Admin'
+                  ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300'
+                  : 'bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300'
+              }">${admEscapeHtml(r.profile.groupRole === 'Admin' ? t.groupRoleAdmin : t.groupRoleMod)}</span>`
+            : '';
+
+          const topVoiceBadge = r.profile?.topVoice
+            ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-200/80 text-slate-700 dark:bg-slate-700 dark:text-slate-200">💎 ${admEscapeHtml(t.topVoiceLabel)}</span>`
+            : '';
+
+          const prevMetricVal = showShift ? baseRankMap.get(r.name)?.[metricKey] : null;
+          const metricDelta = prevMetricVal !== null && prevMetricVal !== undefined ? r[metricKey] - prevMetricVal : null;
+          const metricDeltaBadge =
+            metricDelta !== null
+              ? `<span class="text-[11px] font-bold adm-num-tabular ${
+                  metricDelta > 0
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : metricDelta < 0
+                      ? 'text-amber-600 dark:text-amber-400'
+                      : 'text-slate-400'
+                }">(${admFmtDelta(metricDelta)})</span>`
+              : '';
+
+          return `
+            <div class="adm-card-surface rounded-xl p-3.5 sm:p-4 border ${
+              r.rank === 1
+                ? 'bg-gradient-to-br from-amber-50/70 via-white to-emerald-50/50 dark:from-amber-950/20 dark:via-slate-900 dark:to-emerald-950/20 border-amber-300/70 dark:border-amber-700/50'
+                : 'bg-slate-50/80 dark:bg-slate-800/45 border-slate-200 dark:border-slate-800'
+            } flex flex-col justify-between gap-2.5">
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <div class="flex flex-col items-center justify-center shrink-0 w-8">
+                    <span class="${isTop3 ? 'text-lg leading-none' : 'text-xs font-extrabold text-slate-500 dark:text-slate-400'} adm-num-tabular">${medal}</span>
+                    <div class="mt-1">${shiftHtml}</div>
+                  </div>
+                  ${admRenderAvatar(r.name, 'w-11 h-11 sm:w-12 sm:h-12', 'text-xs sm:text-sm')}
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">${admEscapeHtml(r.name)}</h3>
+                  </div>
+                </div>
+                <div class="text-right shrink-0 adm-num-tabular pl-1">
+                  <div class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">${admFmtNum(r[metricKey])}</div>
+                  <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap"><span class="hidden sm:inline">${admEscapeHtml(metricLabel)} </span>${metricDeltaBadge}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center flex-wrap gap-1.5">
+                ${groupRoleBadge}
+                ${topVoiceBadge}
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ${admRoleBadgeClass(r.roleKey)}">${admEscapeHtml(r.roleLabel)}</span>
+              </div>
+
+              <div>
+                <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mb-2">
+                  <div class="h-full rounded-full ${
+                    r.rank === 1
+                      ? 'bg-gradient-to-r from-amber-500 to-emerald-500'
+                      : 'bg-gradient-to-r from-emerald-500 to-teal-500'
+                  }" style="width: ${pctBar}%"></div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-slate-600 dark:text-slate-300 adm-num-tabular">
+                  <span>📝 ${admFmtNum(r.postsApproved)} ✓ / ${admFmtNum(r.postsDeclined)} ✕ / ${admFmtNum(r.postsRemoved)} 🗑</span>
+                  <span>👥 ${admFmtNum(r.participantsApproved)} ✓ / ${admFmtNum(r.participantsDeclined)} ✕ • <strong>${admFmtPct(r.sharePct)}</strong></span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
     }
 
     function admSelectSnapshot(id) {
@@ -1776,9 +2062,25 @@
       });
 
       tbody.innerHTML = filtered
-        .map(r => `
+        .map(r => {
+          const rankBadge =
+            r.rank === 1 ? '🥇 1' : r.rank === 2 ? '🥈 2' : r.rank === 3 ? '🥉 3' : `${r.rank}`;
+          const groupRoleChip = r.profile?.groupRole
+            ? `<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                r.profile.groupRole === 'Admin'
+                  ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300'
+                  : 'bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300'
+              }">${admEscapeHtml(r.profile.groupRole === 'Admin' ? t.groupRoleAdmin : t.groupRoleMod)}</span>`
+            : '';
+          return `
           <tr class="hover:bg-emerald-50/50 dark:hover:bg-slate-800/60 transition-colors">
-            <td class="px-3.5 py-2.5 font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">${admEscapeHtml(r.name)}</td>
+            <td class="px-3 py-2.5 text-center font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap">${rankBadge}</td>
+            <td class="px-3.5 py-2.5 font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+              <div class="flex items-center gap-2.5">
+                ${admRenderAvatar(r.name, 'w-8 h-8', 'text-[10px]')}
+                <span>${admEscapeHtml(r.name)}${groupRoleChip}</span>
+              </div>
+            </td>
             <td class="px-3 py-2.5 whitespace-nowrap">
               <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${admRoleBadgeClass(r.roleKey)}">
                 ${admEscapeHtml(r.roleLabel)}
@@ -1793,14 +2095,15 @@
             <td class="px-3 py-2.5 text-right text-slate-600 dark:text-slate-300">${admFmtPct(r.sharePct)}</td>
             <td class="px-3.5 py-2.5 text-right font-semibold text-slate-700 dark:text-slate-200">${admFmtPct(r.postDeclineRate)}</td>
           </tr>
-        `)
+        `;
+        })
         .join('');
 
       if (tfoot) {
         const tot = metrics.totals;
         tfoot.innerHTML = `
           <tr>
-            <td class="px-3.5 py-2.5 whitespace-nowrap" colspan="2">${admEscapeHtml(t.totalRow)}</td>
+            <td class="px-3.5 py-2.5 whitespace-nowrap" colspan="3">${admEscapeHtml(t.totalRow)}</td>
             <td class="px-3 py-2.5 text-right text-emerald-700 dark:text-emerald-400">${admFmtNum(tot.postsApproved)}</td>
             <td class="px-3 py-2.5 text-right text-amber-700 dark:text-amber-400">${admFmtNum(tot.postsDeclined)}</td>
             <td class="px-3 py-2.5 text-right text-rose-600 dark:text-rose-400">${admFmtNum(tot.postsRemoved)}</td>
@@ -1827,8 +2130,10 @@
       const escCsv = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
       const headers = [
         'Snapshot Date',
+        'Rank',
         'Admin',
-        'Role',
+        'Group Role',
+        'Operational Role',
         'Posts approved',
         'Posts declined',
         'Posts removed',
@@ -1839,9 +2144,12 @@
         'Post Decline Rate %'
       ];
 
-      const lines = metrics.rows.map(r => [
+      const sortedRows = [...metrics.rows].sort((a, b) => a.rank - b.rank);
+      const lines = sortedRows.map(r => [
         snap.snapshotDate,
+        r.rank,
         r.name,
+        r.profile?.groupRole || '',
         r.roleLabel,
         r.postsApproved,
         r.postsDeclined,
@@ -2041,6 +2349,7 @@
       const baselineMetrics = baselineSnap ? admComputeMetrics(baselineSnap) : null;
 
       admRenderKPIs(activeSnap, activeMetrics, baselineSnap, baselineMetrics);
+      admRenderRanking(activeSnap, activeMetrics, baselineSnap, baselineMetrics);
       admRenderInsights(activeSnap, activeMetrics, baselineSnap, baselineMetrics);
       admRenderCharts(activeSnap, activeMetrics, baselineSnap, baselineMetrics);
       admRenderTable();

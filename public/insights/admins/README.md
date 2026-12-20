@@ -4,8 +4,9 @@ Standalone, trilingual (`සිංහල` / `தமிழ்` / `English`), mobi
 
 - **Target URL:** `https://smartcity.panasara.com/nattandiya/insights/admins/index.html`
 - **Files:**
-  - `index.html` — Standalone UI, KPI cards, operational insights, Chart.js visualizations, and searchable/sortable ledger.
-  - `data/admins-data.js` — Decoupled snapshot data array (`window.ADMINS_SNAPSHOTS`).
+  - `index.html` — Standalone UI, KPI cards, monthly ranked leaderboard with avatars, operational insights, Chart.js visualizations, and searchable/sortable ledger.
+  - `data/admins-data.js` — Decoupled profile metadata (`window.ADMINS_PROFILES`) and snapshot data array (`window.ADMINS_SNAPSHOTS`).
+  - `assets/avatars/` — Cropped circular profile photos for admins & moderators.
   - `README.md` — Maintenance, snapshot update, and access-control notes.
 
 ---
