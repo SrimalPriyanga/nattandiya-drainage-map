@@ -165,3 +165,7 @@ pnpm-debug.log*
 # Supabase CLI local state
 supabase/.branches
 supabase/.temp
+
+# Raw Facebook Insights Excel exports (never publish under public/)
+raw-exports/
+
