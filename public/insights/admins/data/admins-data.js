@@ -52,6 +52,11 @@ window.ADMINS_PROFILES = {
     avatar: "./assets/avatars/sachini-s-jayasinghe.png",
     groupRole: "Moderator",
     topVoice: false
+  },
+  "Sachithra Dilshan": {
+    avatar: "./assets/avatars/sachithra-dilshan.png",
+    groupRole: "Admin",
+    topVoice: false
   }
 };
 
