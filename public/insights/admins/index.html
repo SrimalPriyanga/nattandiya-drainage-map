@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <title id="adm-doc-title">නාත්තන්ඩිය පරිපාලක සහ නියාමක දත්ත පුවරුව | Nattandiya Admins &amp; Moderators Insights</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Sans Sinhala (Primary), Noto Sans Tamil & Inter (English / Tabular Numerals) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js for Interactive Data Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- SheetJS (XLSX) for optional local .xlsx snapshot preview in browser memory -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- Decoupled Snapshot Data Module -->
+  <script src="./data/admins-data.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Sinhala"', '"Noto Sans Tamil"', '"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"Inter"', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Inter', system-ui, -apple-system, sans-serif;
+      font-feature-settings: "tnum" on, "lnum" on;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .adm-safe-top {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .adm-num-tabular {
+      font-family: 'Inter', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .adm-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .adm-no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .adm-card-surface {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    @media (hover: hover) {
+      .adm-card-surface:hover {
+        transform: translateY(-2px);
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
+  <div id="adm-page-shell" class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- =====================================================================
+         STICKY TOP NAVIGATION & SNAPSHOT CONTROLS
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 adm-safe-top bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+
+        <!-- Row 1: Title + Back Link + Desktop Language Switcher + Theme Toggle -->
+        <div class="flex items-start sm:items-center justify-between gap-2.5">
+          <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 shrink-0 mt-0.5 sm:mt-0">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 id="adm-hdr-title" class="text-sm sm:text-base lg:text-[17px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">
+                  නාත්තන්ඩිය පරිපාලක සහ නියාමක දත්ත පුවරුව
+                </h1>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 shrink-0 whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span id="adm-hdr-badge">කණ්ඩායම් වාර්තාව</span>
+                </span>
+                <span id="adm-preview-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 shrink-0 whitespace-nowrap">
+                  Preview
+                </span>
+              </div>
+              <p id="adm-hdr-subtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                Facebook_Group_Insights_Admins_12-20-2026.xlsx • Admins and Moderators
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- Subtle Back Link to Public Insights -->
+            <a id="adm-back-link" href="../index.html" class="min-h-[38px] inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+              </svg>
+              <span id="adm-back-link-text" class="hidden sm:inline">පොදු වාර්තාව</span>
+            </a>
+
+            <!-- Desktop Language Switcher -->
+            <div class="hidden lg:inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="group" aria-label="Language Switcher">
+              <button type="button" onclick="admSetLanguage('si')" id="adm-btn-lang-si" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm">
+                සිංහල
+              </button>
+              <button type="button" onclick="admSetLanguage('ta')" id="adm-btn-lang-ta" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900">
+                தமிழ்
+              </button>
+              <button type="button" onclick="admSetLanguage('en')" id="adm-btn-lang-en" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900">
+                English
+              </button>
+            </div>
+
+            <!-- Theme Toggle -->
+            <button type="button" onclick="admToggleTheme()" id="adm-theme-toggle" class="min-h-[38px] min-w-[38px] flex items-center justify-center p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition shrink-0" title="Toggle Theme" aria-label="Toggle Theme">
+              <svg id="adm-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+              </svg>
+              <svg id="adm-icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Full-Width 3-Column Language Switcher (Thumb-friendly >= 40px height) -->
+        <div class="grid grid-cols-3 lg:hidden rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700 w-full mt-2" role="group" aria-label="Mobile Language Switcher">
+          <button type="button" onclick="admSetLanguage('si')" id="adm-btn-lang-si-mobile" class="min-h-[40px] px-2 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm text-center">
+            සිංහල
+          </button>
+          <button type="button" onclick="admSetLanguage('ta')" id="adm-btn-lang-ta-mobile" class="min-h-[40px] px-2 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 text-center">
+            தமிழ்
+          </button>
+          <button type="button" onclick="admSetLanguage('en')" id="adm-btn-lang-en-mobile" class="min-h-[40px] px-2 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 text-center">
+            English
+          </button>
+        </div>
+
+        <!-- Row 2: Snapshot Selector + Comparison Controls + Utilities -->
+        <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 min-w-0 w-full xl:w-auto">
+            <!-- Active Snapshot Selector -->
+            <div class="flex items-center gap-2 min-w-0 w-full sm:w-auto">
+              <label for="adm-snapshot-select" id="adm-snapshot-label" class="text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0">
+                වාර්තා දිනය:
+              </label>
+              <select id="adm-snapshot-select" onchange="admSelectSnapshot(this.value)" class="min-h-[38px] min-w-0 flex-1 w-full sm:w-auto sm:max-w-[240px] px-3 py-1.5 rounded-xl text-base sm:text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 truncate">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <!-- Snapshot Comparison Controls (Auto-activated when 2+ snapshots exist) -->
+            <div id="adm-compare-controls" class="hidden flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 min-w-0 w-full sm:w-auto">
+              <button type="button" id="adm-compare-toggle" onclick="admToggleCompare()" class="min-h-[38px] w-full sm:w-auto justify-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800">
+                <span id="adm-compare-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                <span id="adm-compare-toggle-label">සංසන්දනය සක්‍රීයයි</span>
+              </button>
+              <div id="adm-baseline-wrap" class="flex items-center gap-1.5 min-w-0 w-full sm:w-auto">
+                <span id="adm-vs-label" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">vs.</span>
+                <select id="adm-compare-baseline-select" onchange="admSelectBaseline(this.value)" class="min-h-[38px] min-w-0 flex-1 w-full sm:w-auto sm:max-w-[240px] px-2.5 py-1.5 rounded-xl text-base sm:text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 truncate">
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons: Preview .xlsx + Clear Preview + Copy Team Summary -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+            <label for="adm-upload-xlsx" class="cursor-pointer min-h-[38px] flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+              </svg>
+              <span id="adm-upload-label">.xlsx පෙරදසුන</span>
+            </label>
+            <input id="adm-upload-xlsx" type="file" accept=".xlsx,.xls" class="hidden" onchange="admHandleExcelUpload(event)" />
+
+            <button type="button" id="adm-clear-preview-btn" onclick="admClearPreview()" class="hidden min-h-[38px] inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800 hover:bg-amber-100 transition whitespace-nowrap">
+              ✕ <span id="adm-clear-preview-label">ඉවත් කරන්න</span>
+            </button>
+
+            <button type="button" id="adm-share-btn" onclick="admCopyTeamSummary()" class="min-h-[38px] flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-emerald-600 text-white hover:bg-slate-800 dark:hover:bg-emerald-500 transition shadow-sm shrink-0 whitespace-nowrap">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+              </svg>
+              <span id="adm-share-label">කණ්ඩායමට බෙදාගන්න</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6">
+
+      <!-- ===================================================================
+           SNAPSHOT CAVEAT BANNER (Rolling Window Non-Summability Warning)
+      ==================================================================== -->
+      <div id="adm-caveat-banner" class="rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 px-4 py-3 flex items-start gap-3">
+        <span class="text-base sm:text-lg shrink-0 mt-0.5" aria-hidden="true">ℹ️</span>
+        <div class="text-xs text-amber-950 dark:text-amber-100 leading-relaxed">
+          <span id="adm-caveat-title" class="font-extrabold">දත්ත සටහන (Snapshot Caveat):</span>
+          <span id="adm-caveat-text"></span>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           SECTION 1: 8 KPI SUMMARY CARDS
+      ==================================================================== -->
+      <section aria-label="Moderation Key Performance Indicators" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+
+        <!-- KPI 1: Total Actions -->
+        <div class="adm-card-surface rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1.5 gap-1">
+            <span id="adm-kpi-lbl-total" class="text-xs font-semibold">මුළු ක්‍රියාමාර්ග</span>
+            <span class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 text-xs">⚡</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 flex-wrap">
+            <div id="adm-kpi-total-actions" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white adm-num-tabular">0</div>
+            <span id="adm-kpi-total-delta" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-md adm-num-tabular"></span>
+          </div>
+          <div id="adm-kpi-total-sub" class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 adm-num-tabular truncate"></div>
+        </div>
+
+        <!-- KPI 2: Posts Approved -->
+        <div class="adm-card-surface rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1.5 gap-1">
+            <span id="adm-kpi-lbl-posts-app" class="text-xs font-semibold">අනුමත කළ පෝස්ට්</span>
+            <span class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 text-xs">✅</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 flex-wrap">
+            <div id="adm-kpi-posts-approved" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 adm-num-tabular">0</div>
+            <span id="adm-kpi-posts-approved-delta" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-md adm-num-tabular"></span>
+          </div>
+          <div id="adm-kpi-posts-app-sub" class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 adm-num-tabular truncate"></div>
+        </div>
+
+        <!-- KPI 3: Posts Declined -->
+        <div class="adm-card-surface rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1.5 gap-1">
+            <span id="adm-kpi-lbl-posts-dec" class="text-xs font-semibold">ප්‍රතික්ෂේප කළ පෝස්ට්</span>
+            <span class="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 text-xs">🛡️</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 flex-wrap">
+            <div id="adm-kpi-posts-declined" class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 adm-num-tabular">0</div>
+            <span id="adm-kpi-posts-declined-delta" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-md adm-num-tabular"></span>
+          </div>
+          <div id="adm-kpi-posts-dec-sub" class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 adm-num-tabular truncate"></div>
+        </div>
+
+        <!-- KPI 4: Posts Removed -->
+        <div class="adm-card-surface rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1.5 gap-1">
+            <span id="adm-kpi-lbl-posts-rem" class="text-xs font-semibold">ඉවත් කළ පෝස්ට්</span>
+            <span class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400 text-xs">🗑️</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 flex-wrap">
+            <div id="adm-kpi-posts-removed" class="text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400 adm-num-tabular">0</div>
+            <span id="adm-kpi-posts-removed-delta" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-md adm-num-tabular"></span>
+          </div>
+          <div id="adm-kpi-posts-rem-sub" class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 adm-num-tabular truncate"></div>
+        </div>
+
+        <!-- KPI 5: Overall Post Decline Rate % -->
+        <div class="adm-card-surface rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1.5 gap-1">
+            <span id="adm-kpi-lbl-decline-rate" class="text-xs font-semibold">පෝස්ට් ප්‍රතික්ෂේප අනුපාතය</span>
+            <span class="p-1.5 rounded-lg bg-orange-50 dark:bg-orange-950 text-orange-600 dark:text-orange-400 text-xs">📉</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 flex-wrap">
+            <div id="adm-kpi-decline-rate" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white adm-num-tabular">0.0%</div>
+            <span id="adm-kpi-decline-rate-delta" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-md adm-num-tabular"></span>
+          </div>
+          <div id="adm-kpi-decline-rate-sub" class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 adm-num-tabular truncate"></div>
+        </div>
+
+        <!-- KPI 6: Participants Approved -->
+        <div class="adm-card-surface rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1.5 gap-1">
+            <span id="adm-kpi-lbl-part-app" class="text-xs font-semibold">අනුමත සාමාජිකයින්</span>
+            <span class="p-1.5 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 text-xs">👥</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 flex-wrap">
+            <div id="adm-kpi-members-approved" class="text-xl sm:text-2xl font-extrabold text-sky-600 dark:text-sky-400 adm-num-tabular">0</div>
+            <span id="adm-kpi-members-approved-delta" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-md adm-num-tabular"></span>
+          </div>
+          <div id="adm-kpi-part-app-sub" class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 adm-num-tabular truncate"></div>
+        </div>
+
+        <!-- KPI 7: Participants Declined -->
+        <div class="adm-card-surface rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1.5 gap-1">
+            <span id="adm-kpi-lbl-part-dec" class="text-xs font-semibold">ප්‍රතික්ෂේප සාමාජිකයින්</span>
+            <span class="p-1.5 rounded-lg bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400 text-xs">🚫</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 flex-wrap">
+            <div id="adm-kpi-members-declined" class="text-xl sm:text-2xl font-extrabold text-purple-600 dark:text-purple-400 adm-num-tabular">0</div>
+            <span id="adm-kpi-members-declined-delta" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-md adm-num-tabular"></span>
+          </div>
+          <div id="adm-kpi-part-dec-sub" class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 adm-num-tabular truncate"></div>
+        </div>
+
+        <!-- KPI 8: Top 2 Load Share % -->
+        <div class="adm-card-surface rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1.5 gap-1">
+            <span id="adm-kpi-lbl-top2" class="text-xs font-semibold">ප්‍රධාන 2 දෙනාගේ දායකත්වය</span>
+            <span class="p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs">⚖️</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2 flex-wrap">
+            <div id="adm-kpi-top2-share" class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 adm-num-tabular">0.0%</div>
+            <span id="adm-kpi-top2-delta" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-md adm-num-tabular"></span>
+          </div>
+          <div id="adm-kpi-top2-sub" class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 adm-num-tabular truncate"></div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================
+           SECTION 2: TOP OPERATIONAL INSIGHTS (AUTO-COMPUTED & CONSTRUCTIVE)
+      ==================================================================== -->
+      <section id="adm-insights-section" aria-labelledby="adm-insights-heading" class="rounded-2xl bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white p-5 sm:p-7 shadow-xl border border-emerald-800/40 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-white/10">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-300 text-xs font-bold mb-2">
+                <span>🌻</span>
+                <span id="adm-insight-badge">කණ්ඩායම් මෙහෙයුම් තීක්ෂ්ණ බුද්ධිය • Operational Insights</span>
+              </div>
+              <h2 id="adm-insights-heading" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                ස්වේච්ඡා පරිපාලක කණ්ඩායමේ දායකත්වය සහ කාර්යභාර බෙදී යාම
+              </h2>
+            </div>
+            <div class="text-xs text-emerald-200/90 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 max-w-xs">
+              <span id="adm-insight-period-lbl" class="font-bold text-amber-300 block">සක්‍රීය වාර්තා දිනය:</span>
+              <span id="adm-insights-period" class="adm-num-tabular">2026-12-20</span>
+            </div>
+          </div>
+
+          <!-- 4 Auto-Computed Insight Cards -->
+          <div id="adm-insight-cards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-5">
+            <!-- Populated dynamically via admRenderInsights() -->
+          </div>
+
+          <!-- Period-over-Period Shift Highlights (Rendered automatically when 2+ snapshots exist) -->
+          <div id="adm-delta-strip" class="hidden mt-4 rounded-xl bg-white/10 border border-white/15 px-4 py-3">
+            <!-- Populated dynamically via admRenderInsights() -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 3: CHARTS ROW (STACKED BREAKDOWN + POST VS PARTICIPANT SPLIT)
+      ==================================================================== -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Chart 1: Stacked Horizontal Bar Chart (All 5 Action Columns) -->
+        <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <span id="adm-chart1-tag" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+                  Chart 1: 5-Metric Breakdown
+                </span>
+                <h2 id="adm-chart1-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+                  පරිපාලකවරුන් අනුව සියලුම ක්‍රියාමාර්ග 5හි බෙදී යාම
+                </h2>
+              </div>
+            </div>
+            <p id="adm-chart1-desc" class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+              පෝස්ට් අනුමත, ප්‍රතික්ෂේප, ඉවත් කිරීම් සහ සාමාජික අනුමත/ප්‍රතික්ෂේප දායකත්වය
+            </p>
+            <div class="relative h-80 sm:h-96 w-full touch-pan-y">
+              <canvas id="admChartStacked"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 2: Post Moderation vs Participant Approval Split -->
+        <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <span id="adm-chart2-tag" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300">
+                  Chart 2: Role Focus Split
+                </span>
+                <h2 id="adm-chart2-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+                  පෝස්ට් නියාමනය vs සාමාජික පිළිගැනීම
+                </h2>
+              </div>
+            </div>
+            <p id="adm-chart2-desc" class="text-xs text-slate-500 dark:text-slate-400 mb-3">
+              එක් එක් පරිපාලකවරයා වැඩි අවධානයක් යොමු කර ඇති කාර්යභාරය
+            </p>
+
+            <!-- Overall Team Split Progress Strip -->
+            <div class="mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800">
+              <div class="flex items-center justify-between text-[11px] font-bold mb-1.5 adm-num-tabular">
+                <span id="adm-split-post-lbl" class="text-amber-600 dark:text-amber-400">පෝස්ට්: 0%</span>
+                <span id="adm-split-part-lbl" class="text-sky-600 dark:text-sky-400">සාමාජිකයින්: 0%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-sky-500/30 overflow-hidden flex">
+                <div id="adm-split-bar-post" class="h-full bg-amber-500 transition-all duration-300" style="width: 70%"></div>
+                <div id="adm-split-bar-part" class="h-full bg-sky-500 transition-all duration-300" style="width: 30%"></div>
+              </div>
+            </div>
+
+            <div class="relative h-72 sm:h-80 w-full touch-pan-y">
+              <canvas id="admChartSplit"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================
+           SECTION 4: SNAPSHOT COMPARISON CHART (AUTO-SHOWN WHEN 2+ SNAPSHOTS)
+      ==================================================================== -->
+      <section id="adm-compare-section" class="hidden rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span id="adm-chart3-tag" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
+              Chart 3: Snapshot Comparison
+            </span>
+            <h2 id="adm-chart3-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+              වාර්තා දෙක අතර මුළු ක්‍රියාමාර්ග සංසන්දනය
+            </h2>
+            <p id="adm-chart3-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              පෙර වාර්තාව සහ සක්‍රීය වාර්තාව අතර එක් එක් පරිපාලකවරයාගේ මුළු දායකත්ව වෙනස
+            </p>
+          </div>
+          <div id="adm-compare-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold adm-num-tabular self-start sm:self-center">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+        <div class="relative h-72 sm:h-80 w-full touch-pan-y">
+          <canvas id="admChartCompare"></canvas>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 5: SEARCHABLE & SORTABLE ADMIN LEDGER TABLE
+      ==================================================================== -->
+      <section class="rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200">
+                Sheet: Admins and Moderators
+              </span>
+              <h2 id="adm-table-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                පරිපාලක සහ නියාමක සම්පූර්ණ වගුව
+              </h2>
+            </div>
+            <p id="adm-table-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              ඕනෑම තීරුවක් (Column) මත ක්ලික් කිරීමෙන් දත්ත අනුපිළිවෙලට සකස් කළ හැක
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">
+            <!-- Search Input (16px text-base on mobile prevents iOS Safari auto-zoom) -->
+            <div class="relative flex-1 sm:flex-initial">
+              <input type="text" id="adm-table-search" oninput="admRenderTable()" placeholder="නම හෝ භූමිකාව සොයන්න..." class="pl-8 pr-3 py-2 sm:py-1.5 rounded-xl text-base sm:text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-64" />
+              <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-slate-400 absolute left-2.5 top-3 sm:top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </div>
+
+            <!-- Export CSV Button -->
+            <button type="button" id="adm-export-csv-btn" onclick="admExportCSV()" class="min-h-[38px] sm:min-h-0 justify-center inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              <span id="adm-export-csv-label">CSV බාගත කරන්න</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Isolated Horizontal Scrollable Table Container -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            <thead class="bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200">
+              <tr>
+                <th scope="col" onclick="admSortTable('name')" class="cursor-pointer px-3.5 py-3 text-left font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-col-admin">පරිපාලක (Admin)</span> <span data-adm-sort="name" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortTable('roleLabel')" class="cursor-pointer px-3 py-3 text-left font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-col-role">භූමිකාව</span> <span data-adm-sort="roleLabel" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortTable('postsApproved')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-col-papp">පෝස්ට් අනුමත</span> <span data-adm-sort="postsApproved" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortTable('postsDeclined')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-col-pdec">පෝස්ට් ප්‍රතික්ෂේප</span> <span data-adm-sort="postsDeclined" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortTable('postsRemoved')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-col-prem">පෝස්ට් ඉවත්</span> <span data-adm-sort="postsRemoved" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortTable('participantsApproved')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-col-mapp">සාමාජික අනුමත</span> <span data-adm-sort="participantsApproved" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortTable('participantsDeclined')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-col-mdec">සාමාජික ප්‍රතික්ෂේප</span> <span data-adm-sort="participantsDeclined" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortTable('totalActions')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-col-total">මුළු ක්‍රියාමාර්ග</span> <span data-adm-sort="totalActions" class="text-[10px] opacity-60">↓</span>
+                </th>
+                <th scope="col" onclick="admSortTable('sharePct')" class="cursor-pointer px-3 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-col-share">දායකත්ව %</span> <span data-adm-sort="sharePct" class="text-[10px] opacity-60">↕</span>
+                </th>
+                <th scope="col" onclick="admSortTable('postDeclineRate')" class="cursor-pointer px-3.5 py-3 text-right font-bold hover:text-emerald-600 select-none whitespace-nowrap">
+                  <span id="adm-col-drate">ප්‍රතික්ෂේප %</span> <span data-adm-sort="postDeclineRate" class="text-[10px] opacity-60">↕</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="adm-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70 bg-white dark:bg-slate-900 adm-num-tabular">
+              <!-- Populated dynamically -->
+            </tbody>
+            <tfoot id="adm-table-foot" class="bg-slate-50 dark:bg-slate-800/60 font-bold text-slate-900 dark:text-white border-t border-slate-200 dark:border-slate-700 adm-num-tabular">
+              <!-- Populated dynamically -->
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <span id="adm-table-row-count">පෙන්වන පේළි ගණන: 7 / 7</span>
+          <span id="adm-source-note">මූලාශ්‍රය: Facebook_Group_Insights_Admins_12-20-2026.xlsx (Admins and Moderators)</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-6 border-t border-slate-200 dark:border-slate-800 mt-4 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <span class="font-bold text-slate-700 dark:text-slate-300">Nattandiya | නාත්තන්ඩිය | நாத்தாண்டியா</span> •
+        <span id="adm-footer-tag">ප්‍රජාව විසින් ප්‍රජාව ගොඩනගා ගනිමු 🌻</span>
+      </div>
+      <div id="adm-footer-note">
+        පරිපාලක කණ්ඩායම් විශ්ලේෂණ වාර්තාව • Internal Admin Moderation Insights
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="adm-toast-banner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none max-w-[90vw]">
+    <div class="bg-slate-900 dark:bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5 text-xs font-semibold">
+      <span>✅</span>
+      <span id="adm-toast-message"></span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC & TRILINGUAL DICTIONARY (Namespaced with adm / adm-)
+  ====================================================================== -->
+  <script>
+    const ADM_I18N = {
+      si: {
+        docTitle: "නාත්තන්ඩිය පරිපාලක සහ නියාමක දත්ත පුවරුව | Nattandiya Admins Insights",
+        hdrTitle: "නාත්තන්ඩිය පරිපාලක සහ නියාමක දත්ත පුවරුව",
+        hdrBadge: "පරිපාලක වාර්තාව",
+        previewBadge: "තාවකාලික .xlsx පෙරදසුන",
+        backPublic: "පොදු විශ්ලේෂණ පුවරුව",
+        snapshotLabel: "වාර්තා දිනය:",
+        compareActive: "සංසන්දනය සක්‍රීයයි",
+        compareOff: "සංසන්දනය අක්‍රීයයි",
+        vsLabel: "සැසඳුම:",
+        uploadLabel: ".xlsx පෙරදසුන",
+        clearPreview: "පෙරදසුන ඉවත් කරන්න",
+        shareBtn: "කණ්ඩායමට බෙදාගන්න",
+        caveatTitle: "දත්ත සටහන (Snapshot Caveat):",
+        caveatText: "Facebook Group Insights හි 'Admins and Moderators' වාර්තාවල ආරම්භක/අවසන් දින සඳහන් නොවන අතර, වෙනස් දිනවල ලබාගත් වාර්තා එකම කාල පරාසයක් ආවරණය විය හැක (rolling window). එබැවින් එක් එක් ගොනුව එම දිනයට අදාළ ස්ථිර සටහනක් (Point-in-time Snapshot) ලෙස පමණක් සලකන්න — වාර්තා කිහිපයක් එකට එකතු නොකරන්න.",
+        kpiTotal: "මුළු ක්‍රියාමාර්ග",
+        kpiPostsApp: "අනුමත කළ පෝස්ට්",
+        kpiPostsDec: "ප්‍රතික්ෂේප කළ පෝස්ට්",
+        kpiPostsRem: "ඉවත් කළ පෝස්ට්",
+        kpiDeclineRate: "පෝස්ට් ප්‍රතික්ෂේප අනුපාතය",
+        kpiPartApp: "අනුමත සාමාජිකයින්",
+        kpiPartDec: "ප්‍රතික්ෂේප සාමාජිකයින්",
+        kpiTop2: "ප්‍රධාන 2 දෙනාගේ බර",
+        postShort: "පෝස්ට්",
+        partShort: "සාමාජික",
+        reviewedOf: "පරීක්ෂා කළ පෝස්ට්",
+        ofTotal: "මුළු ප්‍රමාණයෙන්",
+        noChanges: "මූලික වාර්තාව",
+        insightBadge: "මෙහෙයුම් තීක්ෂ්ණ බුද්ධිය • Operational Insights",
+        insightHeading: "ස්වේච්ඡා පරිපාලක කණ්ඩායමේ දායකත්වය සහ කාර්යභාර සමතුලිතතාව",
+        insightPeriodLbl: "සක්‍රීය වාර්තා දිනය:",
+        ins1Tag: "⚡ සමස්ත මෙහෙයුම් පරිමාව",
+        ins1Title: "පෝස්ට් නියාමනය සහ සාමාජික පිළිගැනීම",
+        ins1Foot: "පෝස්ට් vs සාමාජික අනුපාතය:",
+        ins2Tag: "🛡️ ගුණාත්මක පෙරහන (Quality Gate)",
+        ins2Title: "පෝස්ට් ප්‍රතික්ෂේප අනුපාතය",
+        ins2Foot: "ප්‍රතික්ෂේප + ඉවත් කළ පෝස්ට්:",
+        ins3Tag: "⚖️ වෙහෙස වළක්වා ගැනීම (Load Balance)",
+        ins3Title: "ඉහළම පරිපාලකවරුන් 2 දෙනාගේ වැඩ බර",
+        ins3Foot: "ඉහළම දායකයින් 2:",
+        ins4Tag: "🤝 කණ්ඩායම් විශේෂීකරණය සහ සහය",
+        ins4Title: "භූමිකා බෙදී යාම සහ ඉදිරි පියවර",
+        ins4Foot: "සක්‍රීය ගිණුම් / මුළු ගිණුම්:",
+        deltaTitle: "📊 පෙර වාර්තාවට සාපේක්ෂ වෙනස",
+        deltaNote: "(වෙනස් rolling windows විය හැකි බැවින් ප්‍රවණතා දර්ශකයක් ලෙස පමණක් සලකන්න)",
+        chart1Tag: "ප්‍රස්තාර 1 • ක්‍රියාමාර්ග 5 බෙදී යාම",
+        chart1Title: "පරිපාලකවරුන් අනුව සියලුම ක්‍රියාමාර්ග 5හි බෙදී යාම",
+        chart1Desc: "පෝස්ට් අනුමත, ප්‍රතික්ෂේප, ඉවත් කිරීම් සහ සාමාජික අනුමත/ප්‍රතික්ෂේප දායකත්වය",
+        chart2Tag: "ප්‍රස්තාර 2 • කාර්යභාර බෙදී යාම",
+        chart2Title: "පෝස්ට් නියාමනය vs සාමාජික පිළිගැනීම",
+        chart2Desc: "එක් එක් පරිපාලකවරයා වැඩි අවධානයක් යොමු කර ඇති අංශය",
+        chart3Tag: "ප්‍රස්තාර 3 • Snapshot සංසන්දනය",
+        chart3Title: "වාර්තා දෙක අතර මුළු ක්‍රියාමාර්ග සංසන්දනය",
+        chart3Desc: "පෙර වාර්තාව සහ සක්‍රීය වාර්තාව අතර එක් එක් පරිපාලකවරයාගේ මුළු දායකත්ව වෙනස",
+        tableTitle: "පරිපාලක සහ නියාමක සම්පූර්ණ වගුව",
+        tableDesc: "ඕනෑම තීරුවක් (Column) මත ක්ලික් කිරීමෙන් දත්ත අනුපිළිවෙලට සකස් කළ හැක",
+        searchPlaceholder: "පරිපාලක නම හෝ භූමිකාව සොයන්න...",
+        exportCsv: "CSV බාගත කරන්න",
+        colAdmin: "පරිපාලක (Admin)",
+        colRole: "භූමිකාව",
+        colPApp: "පෝස්ට් අනුමත",
+        colPDec: "පෝස්ට් ප්‍රතික්ෂේප",
+        colPRem: "පෝස්ට් ඉවත්",
+        colMApp: "සාමාජික අනුමත",
+        colMDec: "සාමාජික ප්‍රතික්ෂේප",
+        colTotal: "මුළු ක්‍රියාමාර්ග",
+        colShare: "දායකත්ව %",
+        colDRate: "ප්‍රතික්ෂේප %",
+        totalRow: "මුළු එකතුව (Snapshot Total)",
+        rowsShown: (a, b) => `පෙන්වන පේළි ගණන: ${a} / ${b}`,
+        sourceNote: (file, sheet) => `මූලාශ්‍රය: ${file} (${sheet})`,
+        footerTag: "ප්‍රජාව විසින් ප්‍රජාව ගොඩනගා ගනිමු 🌻",
+        footerNote: "පරිපාලක කණ්ඩායම් විශ්ලේෂණ වාර්තාව • Internal Admin Moderation Insights",
+        roles: {
+          leadAllRounder: "ප්‍රධාන සමස්ත පරිපාලක",
+          postGatekeeper: "පෝස්ට් පෙරහන් නියාමක",
+          memberWelcomer: "සාමාජික පිළිගැනීම",
+          postModerator: "පෝස්ට් නියාමක",
+          balancedMod: "සමබර නියාමක",
+          pageAccount: "සමූහ පිටු ගිණුම",
+          lightSupport: "ආරම්භක / සීමිත සහය",
+          onboarding: "නව / විවේක ගිණුම"
+        },
+        toastCopied: "පරිපාලක කණ්ඩායම් සාරාංශය WhatsApp සඳහා පිටපත් කරන ලදී!",
+        toastCsv: "UTF-8 CSV ගොනුව බාගත වෙමින් පවතී!",
+        toastXlsxLoaded: "Excel (.xlsx) පෙරදසුන තාවකාලිකව පූරණය විය!",
+        toastXlsxError: "Admins and Moderators වගු තීරු හඳුනාගැනීමට නොහැකි විය.",
+        toastPreviewCleared: "තාවකාලික පෙරදසුන ඉවත් කරන ලදී.",
+        ppUnit: "pp"
+      },
+      ta: {
+        docTitle: "நாத்தாண்டியா நிர்வாகி & நடுவர் தரவுப் பலகை | Nattandiya Admins Insights",
+        hdrTitle: "நாத்தாண்டியா நிர்வாகி & நடுவர் தரவுப் பலகை",
+        hdrBadge: "நிர்வாகிகள் அறிக்கை",
+        previewBadge: "தற்காலிக .xlsx முன்னோட்டம்",
+        backPublic: "பொதுப் பகுப்பாய்வுப் பலகை",
+        snapshotLabel: "நிலைத் தரவு திகதி:",
+        compareActive: "ஒப்பீடு செயலில்",
+        compareOff: "ஒப்பீடு நிறுத்தப்பட்டது",
+        vsLabel: "எதிர்:",
+        uploadLabel: ".xlsx முன்னோட்டம்",
+        clearPreview: "முன்னோட்டத்தை நீக்கு",
+        shareBtn: "குழுவுடன் பகிர்க",
+        caveatTitle: "தரவுக் குறிப்பு (Snapshot Caveat):",
+        caveatText: "Facebook Group Insights 'Admins and Moderators' கோப்புகளில் தொடக்க/முடிவு திகதிகள் குறிப்பிடப்படாததால், வெவ்வேறு திகதிகளின் தரவுகள் ஒரே கால அளவைக் கொண்டிருக்கலாம் (rolling window). எனவே ஒவ்வொரு கோப்பையும் அத்திகதிக்கான நிலைத் தரவாக (Point-in-time Snapshot) மட்டுமே கருதவும் — பல அறிக்கைகளைக் கூட்ட வேண்டாம்.",
+        kpiTotal: "மொத்த நடவடிக்கைகள்",
+        kpiPostsApp: "அங்கீகரித்த பதிவுகள்",
+        kpiPostsDec: "நிராகரித்த பதிவுகள்",
+        kpiPostsRem: "நீக்கிய பதிவுகள்",
+        kpiDeclineRate: "பதிவு நிராகரிப்பு விகிதம்",
+        kpiPartApp: "அங்கீகரித்த உறுப்பினர்கள்",
+        kpiPartDec: "நிராகரித்த உறுப்பினர்கள்",
+        kpiTop2: "முதல் 2 நிர்வாகிகளின் பங்கு",
+        postShort: "பதிவுகள்",
+        partShort: "உறுப்பினர்கள்",
+        reviewedOf: "மதிப்பாய்வு செய்த பதிவுகள்",
+        ofTotal: "மொத்தத்தில்",
+        noChanges: "அடிப்படை நிலைத் தரவு",
+        insightBadge: "செயல்பாட்டு நுண்ணறிவுகள் • Operational Insights",
+        insightHeading: "தன்னார்வ நிர்வாகக் குழுவின் பங்களிப்பு மற்றும் பணிப் பகிர்வு",
+        insightPeriodLbl: "செயலில் உள்ள நிலைத் தரவு:",
+        ins1Tag: "⚡ மொத்த செயல்பாட்டு அளவு",
+        ins1Title: "பதிவு தணிக்கை மற்றும் உறுப்பினர் வரவேற்பு",
+        ins1Foot: "பதிவுகள் vs உறுப்பினர்கள்:",
+        ins2Tag: "🛡️ தரக் கட்டுப்பாடு (Quality Gate)",
+        ins2Title: "பதிவு நிராகரிப்பு விகிதம்",
+        ins2Foot: "நிராகரிப்பு + நீக்கப்பட்டவை:",
+        ins3Tag: "⚖️ பணிச்சுமை சமநிலை (Burnout Guard)",
+        ins3Title: "முதல் 2 நிர்வாகிகளின் பணிப் பங்கு",
+        ins3Foot: "முதல் 2 பங்களிப்பாளர்கள்:",
+        ins4Tag: "🤝 குழுப் பொறுப்பு & ஆதரவு",
+        ins4Title: "பணிப் பிரிவு மற்றும் அடுத்த கட்ட ஆலோசனை",
+        ins4Foot: "செயலில் உள்ள கணக்குகள்:",
+        deltaTitle: "📊 முந்தைய நிலைத் தரவுடன் மாற்றம்",
+        deltaNote: "(rolling windows ஒன்றாக இருக்கலாம் என்பதால் போக்கு வழிகாட்டியாக மட்டுமே பார்க்கவும்)",
+        chart1Tag: "வரைபடம் 1 • 5 நடவடிக்கைகளின் விவரம்",
+        chart1Title: "நிர்வாகிகள் வாரியாக 5 நடவடிக்கைகளின் பகிர்வு",
+        chart1Desc: "பதிவு அங்கீகாரம், நிராகரிப்பு, நீக்கம் மற்றும் உறுப்பினர் அங்கீகாரம்/நிராகரிப்பு",
+        chart2Tag: "வரைபடம் 2 • பணி கவனம்",
+        chart2Title: "பதிவு நடுவர் பணி vs உறுப்பினர் வரவேற்பு",
+        chart2Desc: "ஒவ்வொரு நிர்வாகியும் அதிகம் கவனம் செலுத்தும் பணிப் பிரிவு",
+        chart3Tag: "வரைபடம் 3 • நிலைத் தரவு ஒப்பீடு",
+        chart3Title: "இரு நிலைத் தரவுகளுக்கிடையிலான மொத்த நடவடிக்கைகள்",
+        chart3Desc: "முந்தைய மற்றும் தற்போதைய நிலைத் தரவுகளில் ஒவ்வொரு நிர்வாகியின் பங்களிப்பு மாற்றம்",
+        tableTitle: "நிர்வாகிகள் & நடுவர்கள் முழு அட்டவணை",
+        tableDesc: "எந்தவொரு நெடுவரிசையையும் கிளிக் செய்து வரிசைப்படுத்தலாம்",
+        searchPlaceholder: "பெயர் அல்லது பொறுப்பைத் தேடுக...",
+        exportCsv: "CSV பதிவிறக்குக",
+        colAdmin: "நிர்வாகி (Admin)",
+        colRole: "பொறுப்பு",
+        colPApp: "பதிவு அங்கீகாரம்",
+        colPDec: "பதிவு நிராகரிப்பு",
+        colPRem: "பதிவு நீக்கம்",
+        colMApp: "உறுப்பினர் அங்கீகாரம்",
+        colMDec: "உறுப்பினர் நிராகரிப்பு",
+        colTotal: "மொத்த நடவடிக்கைகள்",
+        colShare: "பங்கு %",
+        colDRate: "நிராகரிப்பு %",
+        totalRow: "மொத்தம் (Snapshot Total)",
+        rowsShown: (a, b) => `காட்டப்படும் வரிசைகள்: ${a} / ${b}`,
+        sourceNote: (file, sheet) => `மூலம்: ${file} (${sheet})`,
+        footerTag: "சமூகத்தால் சமூகத்தைக் கட்டியெழுப்புவோம் 🌻",
+        footerNote: "நிர்வாகக் குழு பகுப்பாய்வு அறிக்கை • Internal Admin Moderation Insights",
+        roles: {
+          leadAllRounder: "முதன்மை அனைத்துப் பொறுப்பாளர்",
+          postGatekeeper: "பதிவுத் தணிக்கையாளர்",
+          memberWelcomer: "உறுப்பினர் வரவேற்பாளர்",
+          postModerator: "பதிவு நடுவர்",
+          balancedMod: "சமநிலை நடுவர்",
+          pageAccount: "குழுப் பக்கக் கணக்கு",
+          lightSupport: "ஆரம்ப / குறைந்த ஆதரவு",
+          onboarding: "புதிய / பயிற்சி நிலை"
+        },
+        toastCopied: "நிர்வாகக் குழுச் சுருக்கம் WhatsApp-க்கு நகலெடுக்கப்பட்டது!",
+        toastCsv: "UTF-8 CSV கோப்பு பதிவிறக்கப்படுகிறது...",
+        toastXlsxLoaded: "Excel (.xlsx) முன்னோட்டம் தற்காலிகமாக ஏற்றப்பட்டது!",
+        toastXlsxError: "'Admins and Moderators' நெடுவரிசைகளை அடையாளம் காண முடியவில்லை.",
+        toastPreviewCleared: "தற்காலிக முன்னோட்டம் நீக்கப்பட்டது.",
+        ppUnit: "pp"
+      },
+      en: {
+        docTitle: "Nattandiya Admins & Moderators Insights Dashboard",
+        hdrTitle: "Nattandiya Admins & Moderators Insights",
+        hdrBadge: "Admin Report",
+        previewBadge: "Temporary .xlsx Preview",
+        backPublic: "Public Insights",
+        snapshotLabel: "Snapshot:",
+        compareActive: "Comparison On",
+        compareOff: "Comparison Off",
+        vsLabel: "vs.",
+        uploadLabel: "Preview .xlsx",
+        clearPreview: "Clear Preview",
+        shareBtn: "Share with Team",
+        caveatTitle: "Data Caveat:",
+        caveatText: "Facebook Group Insights 'Admins and Moderators' exports do not include explicit start/end window dates, and separate exports may reflect overlapping rolling windows. Treat each entry strictly as a point-in-time snapshot — do not sum multiple snapshots together.",
+        kpiTotal: "Total Actions",
+        kpiPostsApp: "Posts Approved",
+        kpiPostsDec: "Posts Declined",
+        kpiPostsRem: "Posts Removed",
+        kpiDeclineRate: "Post Decline Rate",
+        kpiPartApp: "Members Approved",
+        kpiPartDec: "Members Declined",
+        kpiTop2: "Top 2 Load Share",
+        postShort: "Posts",
+        partShort: "Members",
+        reviewedOf: "reviewed posts",
+        ofTotal: "of total",
+        noChanges: "Baseline snapshot",
+        insightBadge: "Operational Insights • Volunteer Moderation Team",
+        insightHeading: "Moderation Workload Distribution & Team Health Insights",
+        insightPeriodLbl: "Active Snapshot:",
+        ins1Tag: "⚡ Total Moderation Output",
+        ins1Title: "Post Moderation vs. Member Onboarding",
+        ins1Foot: "Post vs. Member Split:",
+        ins2Tag: "🛡️ Content Quality Gate",
+        ins2Title: "Overall Post Decline Rate",
+        ins2Foot: "Declined + Removed Posts:",
+        ins3Tag: "⚖️ Burnout & Bus-Factor Watch",
+        ins3Title: "Top 2 Workload Concentration",
+        ins3Foot: "Top 2 Contributors:",
+        ins4Tag: "🤝 Role Specialization & Balance",
+        ins4Title: "Team Strengths & Gentle Shift Balancing",
+        ins4Foot: "Active / Total Accounts:",
+        deltaTitle: "📊 Snapshot-over-Snapshot Shift",
+        deltaNote: "(treat as directional comparison only due to possible rolling-window overlap)",
+        chart1Tag: "Chart 1 • 5-Column Breakdown",
+        chart1Title: "Admin Action Breakdown Across All 5 Moderation Metrics",
+        chart1Desc: "Stacked horizontal view of post approvals, declines, removals, and member decisions",
+        chart2Tag: "Chart 2 • Role Focus Split",
+        chart2Title: "Post Moderation vs. Member Onboarding per Admin",
+        chart2Desc: "Highlights which volunteer admins carry post review vs. member welcoming",
+        chart3Tag: "Chart 3 • Snapshot Comparison",
+        chart3Title: "Total Actions: Previous vs. Active Snapshot",
+        chart3Desc: "Side-by-side comparison of total moderation actions across snapshots",
+        tableTitle: "Admins & Moderators Activity Ledger",
+        tableDesc: "Click any column header to sort dynamically; search supports Sinhala, Tamil & English",
+        searchPlaceholder: "Search admin name or role...",
+        exportCsv: "Export CSV",
+        colAdmin: "Admin",
+        colRole: "Role Tag",
+        colPApp: "Posts Approved",
+        colPDec: "Posts Declined",
+        colPRem: "Posts Removed",
+        colMApp: "Members Approved",
+        colMDec: "Members Declined",
+        colTotal: "Total Actions",
+        colShare: "Share %",
+        colDRate: "Post Decline %",
+        totalRow: "Snapshot Total",
+        rowsShown: (a, b) => `Showing ${a} of ${b} accounts`,
+        sourceNote: (file, sheet) => `Source: ${file} (${sheet})`,
+        footerTag: "Community Building Community 🌻",
+        footerNote: "Internal Admin Moderation Insights • Nattandiya Smart City Ecosystem",
+        roles: {
+          leadAllRounder: "Lead All-Rounder",
+          postGatekeeper: "Post Gatekeeper",
+          memberWelcomer: "Member Welcomer",
+          postModerator: "Post Moderator",
+          balancedMod: "Balanced Moderator",
+          pageAccount: "Group Page Account",
+          lightSupport: "Light Support / Onboarding",
+          onboarding: "Quiet / Onboarding"
+        },
+        toastCopied: "Team moderation summary copied to clipboard!",
+        toastCsv: "Downloading UTF-8 CSV export...",
+        toastXlsxLoaded: "Local .xlsx preview loaded in memory!",
+        toastXlsxError: "Could not detect Admins and Moderators columns in that file.",
+        toastPreviewCleared: "Temporary preview cleared.",
+        ppUnit: "pp"
+      }
+    };
+
+    const admState = {
+      lang: 'si',
+      activeSnapshotId: null,
+      baselineSnapshotId: null,
+      showCompare: true,
+      sortKey: 'totalActions',
+      sortAsc: false,
+      previewSnapshots: []
+    };
+
+    const admCharts = {
+      stacked: null,
+      split: null,
+      compare: null
+    };
+
+    let admToastTimer = null;
+
+    function admEscapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function admFmtNum(val) {
+      return Math.round(Number(val) || 0).toLocaleString('en-US');
+    }
+
+    function admFmtPct(val, decimals = 1) {
+      if (val === null || val === undefined || Number.isNaN(val)) return '—';
+      return `${Number(val).toFixed(decimals)}%`;
+    }
+
+    function admFmtDelta(delta, suffix = '') {
+      const n = Number(delta);
+      if (Number.isNaN(n)) return '';
+      const sign = n > 0 ? '+' : '';
+      return `${sign}${suffix ? n.toFixed(1) : admFmtNum(n)}${suffix}`;
+    }
+
+    function admGetSnapshots() {
+      const base = Array.isArray(window.ADMINS_SNAPSHOTS) ? window.ADMINS_SNAPSHOTS : [];
+      const merged = [...base, ...admState.previewSnapshots];
+      return merged.slice().sort((a, b) => String(a.snapshotDate).localeCompare(String(b.snapshotDate)));
+    }
+
+    function admGetActiveSnapshot() {
+      const list = admGetSnapshots();
+      if (!list.length) return null;
+      return list.find(s => s.id === admState.activeSnapshotId) || list[list.length - 1];
+    }
+
+    function admGetBaselineSnapshot() {
+      const list = admGetSnapshots();
+      if (list.length < 2) return null;
+      const active = admGetActiveSnapshot();
+      const candidates = list.filter(s => s.id !== active?.id);
+      if (!candidates.length) return null;
+      return candidates.find(s => s.id === admState.baselineSnapshotId) || candidates[candidates.length - 1];
+    }
+
+    function admDeriveRoleKey(row, totalAll) {
+      const lower = (row.name || '').toLowerCase();
+      if (lower.includes('nattandiya') || row.name.includes('නාත්තන්ඩිය') || row.name.includes('நாத்தாண்டியா')) {
+        return 'pageAccount';
+      }
+      if (row.totalActions === 0) {
+        return 'onboarding';
+      }
+      if (row.totalActions < Math.max(15, totalAll * 0.015)) {
+        return 'lightSupport';
+      }
+      if (row.postActions >= row.totalActions * 0.7 && row.postsDeclined > row.postsApproved * 1.5) {
+        return 'postGatekeeper';
+      }
+      if (row.participantActions >= row.totalActions * 0.55) {
+        return 'memberWelcomer';
+      }
+      if (row.totalActions >= totalAll * 0.25 && row.postActions >= 50 && row.participantActions >= 50) {
+        return 'leadAllRounder';
+      }
+      if (row.postActions > row.participantActions) {
+        return 'postModerator';
+      }
+      return 'balancedMod';
+    }
+
+    function admComputeMetrics(snapshot) {
+      if (!snapshot || !Array.isArray(snapshot.admins)) {
+        return {
+          rows: [],
+          totals: {
+            postsApproved: 0,
+            postsDeclined: 0,
+            postsRemoved: 0,
+            participantsApproved: 0,
+            participantsDeclined: 0,
+            postActions: 0,
+            participantActions: 0,
+            totalActions: 0,
+            postDeclineRate: 0,
+            top2SharePct: 0,
+            top2Names: []
+          }
+        };
+      }
+
+      const rawRows = snapshot.admins.map(a => {
+        const postsApproved = Number(a.postsApproved) || 0;
+        const postsDeclined = Number(a.postsDeclined) || 0;
+        const postsRemoved = Number(a.postsRemoved) || 0;
+        const participantsApproved = Number(a.participantsApproved) || 0;
+        const participantsDeclined = Number(a.participantsDeclined) || 0;
+        const postActions = postsApproved + postsDeclined + postsRemoved;
+        const participantActions = participantsApproved + participantsDeclined;
+        const totalActions = postActions + participantActions;
+        const reviewedPosts = postsApproved + postsDeclined;
+        const postDeclineRate = reviewedPosts > 0 ? (postsDeclined / reviewedPosts) * 100 : null;
+        return {
+          name: String(a.name || ''),
+          postsApproved,
+          postsDeclined,
+          postsRemoved,
+          participantsApproved,
+          participantsDeclined,
+          postActions,
+          participantActions,
+          totalActions,
+          postDeclineRate
+        };
+      });
+
+      const totals = rawRows.reduce(
+        (acc, r) => {
+          acc.postsApproved += r.postsApproved;
+          acc.postsDeclined += r.postsDeclined;
+          acc.postsRemoved += r.postsRemoved;
+          acc.participantsApproved += r.participantsApproved;
+          acc.participantsDeclined += r.participantsDeclined;
+          acc.postActions += r.postActions;
+          acc.participantActions += r.participantActions;
+          acc.totalActions += r.totalActions;
+          return acc;
+        },
+        {
+          postsApproved: 0,
+          postsDeclined: 0,
+          postsRemoved: 0,
+          participantsApproved: 0,
+          participantsDeclined: 0,
+          postActions: 0,
+          participantActions: 0,
+          totalActions: 0
+        }
+      );
+
+      const totalReviewed = totals.postsApproved + totals.postsDeclined;
+      totals.postDeclineRate = totalReviewed > 0 ? (totals.postsDeclined / totalReviewed) * 100 : 0;
+
+      const sortedByTotal = [...rawRows].sort((a, b) => b.totalActions - a.totalActions);
+      const top2 = sortedByTotal.slice(0, 2);
+      const top2Sum = top2.reduce((s, r) => s + r.totalActions, 0);
+      totals.top2SharePct = totals.totalActions > 0 ? (top2Sum / totals.totalActions) * 100 : 0;
+      totals.top2Sum = top2Sum;
+      totals.top2Names = top2.map(r => r.name);
+
+      const t = ADM_I18N[admState.lang];
+      const rows = rawRows.map(r => {
+        const sharePct = totals.totalActions > 0 ? (r.totalActions / totals.totalActions) * 100 : 0;
+        const roleKey = admDeriveRoleKey(r, totals.totalActions);
+        return {
+          ...r,
+          sharePct,
+          roleKey,
+          roleLabel: t.roles[roleKey] || roleKey
+        };
+      });
+
+      return { rows, totals };
+    }
+
+    function admGetSnapshotLabel(snap) {
+      if (!snap) return '';
+      const baseLabel = (snap.labels && snap.labels[admState.lang]) || snap.snapshotDate || snap.id;
+      return snap.isPreview ? `${baseLabel} (Preview)` : baseLabel;
+    }
+
+    function admPopulateSnapshotSelectors() {
+      const list = admGetSnapshots();
+      const active = admGetActiveSnapshot();
+      if (active) admState.activeSnapshotId = active.id;
+
+      const sel = document.getElementById('adm-snapshot-select');
+      if (sel) {
+        sel.innerHTML = list
+          .slice()
+          .reverse()
+          .map(s => `<option value="${admEscapeHtml(s.id)}" ${s.id === admState.activeSnapshotId ? 'selected' : ''}>${admEscapeHtml(admGetSnapshotLabel(s))}</option>`)
+          .join('');
+      }
+
+      const cmpControls = document.getElementById('adm-compare-controls');
+      const baselineSel = document.getElementById('adm-compare-baseline-select');
+      const baselineWrap = document.getElementById('adm-baseline-wrap');
+
+      if (list.length >= 2 && cmpControls && baselineSel) {
+        cmpControls.classList.remove('hidden');
+        cmpControls.classList.add('flex');
+        const others = list.filter(s => s.id !== admState.activeSnapshotId);
+        const baseline = admGetBaselineSnapshot();
+        if (baseline) admState.baselineSnapshotId = baseline.id;
+
+        baselineSel.innerHTML = others
+          .slice()
+          .reverse()
+          .map(s => `<option value="${admEscapeHtml(s.id)}" ${s.id === admState.baselineSnapshotId ? 'selected' : ''}>${admEscapeHtml(admGetSnapshotLabel(s))}</option>`)
+          .join('');
+
+        if (baselineWrap) {
+          baselineWrap.classList.toggle('hidden', !admState.showCompare);
+        }
+      } else if (cmpControls) {
+        cmpControls.classList.add('hidden');
+        cmpControls.classList.remove('flex');
+      }
+
+      const previewBadge = document.getElementById('adm-preview-badge');
+      const clearBtn = document.getElementById('adm-clear-preview-btn');
+      const hasPreview = admState.previewSnapshots.length > 0;
+      if (previewBadge) previewBadge.classList.toggle('hidden', !hasPreview);
+      if (clearBtn) clearBtn.classList.toggle('hidden', !hasPreview);
+    }
+
+    function admSetLanguage(lang) {
+      if (!ADM_I18N[lang]) return;
+      admState.lang = lang;
+      document.documentElement.lang = lang;
+      const t = ADM_I18N[lang];
+      document.title = t.docTitle;
+
+      ['si', 'ta', 'en'].forEach(code => {
+        const isActive = code === lang;
+        const desktopBtn = document.getElementById(`adm-btn-lang-${code}`);
+        const mobileBtn = document.getElementById(`adm-btn-lang-${code}-mobile`);
+        if (desktopBtn) {
+          desktopBtn.className = isActive
+            ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm'
+            : 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+        }
+        if (mobileBtn) {
+          mobileBtn.className = isActive
+            ? 'min-h-[40px] px-2 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm text-center'
+            : 'min-h-[40px] px-2 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-center';
+        }
+      });
+
+      const textMap = {
+        'adm-hdr-title': t.hdrTitle,
+        'adm-hdr-badge': t.hdrBadge,
+        'adm-preview-badge': t.previewBadge,
+        'adm-back-link-text': t.backPublic,
+        'adm-snapshot-label': t.snapshotLabel,
+        'adm-vs-label': t.vsLabel,
+        'adm-upload-label': t.uploadLabel,
+        'adm-clear-preview-label': t.clearPreview,
+        'adm-share-label': t.shareBtn,
+        'adm-caveat-title': t.caveatTitle,
+        'adm-caveat-text': t.caveatText,
+        'adm-kpi-lbl-total': t.kpiTotal,
+        'adm-kpi-lbl-posts-app': t.kpiPostsApp,
+        'adm-kpi-lbl-posts-dec': t.kpiPostsDec,
+        'adm-kpi-lbl-posts-rem': t.kpiPostsRem,
+        'adm-kpi-lbl-decline-rate': t.kpiDeclineRate,
+        'adm-kpi-lbl-part-app': t.kpiPartApp,
+        'adm-kpi-lbl-part-dec': t.kpiPartDec,
+        'adm-kpi-lbl-top2': t.kpiTop2,
+        'adm-insight-badge': t.insightBadge,
+        'adm-insights-heading': t.insightHeading,
+        'adm-insight-period-lbl': t.insightPeriodLbl,
+        'adm-chart1-tag': t.chart1Tag,
+        'adm-chart1-title': t.chart1Title,
+        'adm-chart1-desc': t.chart1Desc,
+        'adm-chart2-tag': t.chart2Tag,
+        'adm-chart2-title': t.chart2Title,
+        'adm-chart2-desc': t.chart2Desc,
+        'adm-chart3-tag': t.chart3Tag,
+        'adm-chart3-title': t.chart3Title,
+        'adm-chart3-desc': t.chart3Desc,
+        'adm-table-title': t.tableTitle,
+        'adm-table-desc': t.tableDesc,
+        'adm-export-csv-label': t.exportCsv,
+        'adm-col-admin': t.colAdmin,
+        'adm-col-role': t.colRole,
+        'adm-col-papp': t.colPApp,
+        'adm-col-pdec': t.colPDec,
+        'adm-col-prem': t.colPRem,
+        'adm-col-mapp': t.colMApp,
+        'adm-col-mdec': t.colMDec,
+        'adm-col-total': t.colTotal,
+        'adm-col-share': t.colShare,
+        'adm-col-drate': t.colDRate,
+        'adm-footer-tag': t.footerTag,
+        'adm-footer-note': t.footerNote
+      };
+
+      Object.entries(textMap).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      });
+
+      const searchEl = document.getElementById('adm-table-search');
+      if (searchEl) searchEl.placeholder = t.searchPlaceholder;
+
+      admPopulateSnapshotSelectors();
+      admUpdateCompareButtonUI();
+      admRenderDashboard();
+    }
+
+    function admSelectSnapshot(id) {
+      admState.activeSnapshotId = id;
+      admPopulateSnapshotSelectors();
+      admRenderDashboard();
+    }
+
+    function admSelectBaseline(id) {
+      admState.baselineSnapshotId = id;
+      admRenderDashboard();
+    }
+
+    function admUpdateCompareButtonUI() {
+      const t = ADM_I18N[admState.lang];
+      const btn = document.getElementById('adm-compare-toggle');
+      const lbl = document.getElementById('adm-compare-toggle-label');
+      const dot = document.getElementById('adm-compare-dot');
+      const wrap = document.getElementById('adm-baseline-wrap');
+      if (!btn || !lbl) return;
+
+      lbl.textContent = admState.showCompare ? t.compareActive : t.compareOff;
+      if (admState.showCompare) {
+        btn.className = 'min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+      } else {
+        btn.className = 'min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+      }
+      if (wrap) wrap.classList.toggle('hidden', !admState.showCompare);
+    }
+
+    function admToggleCompare() {
+      admState.showCompare = !admState.showCompare;
+      admUpdateCompareButtonUI();
+      admRenderDashboard();
+    }
+
+    function admToggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      const moon = document.getElementById('adm-icon-moon');
+      const sun = document.getElementById('adm-icon-sun');
+      if (moon && sun) {
+        moon.classList.toggle('hidden', isDark);
+        sun.classList.toggle('hidden', !isDark);
+      }
+      admRenderCharts();
+    }
+
+    function admShowToast(message) {
+      const banner = document.getElementById('adm-toast-banner');
+      const msgEl = document.getElementById('adm-toast-message');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      banner.classList.add('translate-y-0', 'opacity-100');
+      if (admToastTimer) clearTimeout(admToastTimer);
+      admToastTimer = setTimeout(() => {
+        banner.classList.add('translate-y-20', 'opacity-0');
+        banner.classList.remove('translate-y-0', 'opacity-100');
+      }, 3200);
+    }
+
+    function admApplyDeltaBadge(elId, delta, suffix = '', neutral = false) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (delta === null || delta === undefined) {
+        el.classList.add('hidden');
+        return;
+      }
+      el.classList.remove('hidden');
+      el.textContent = admFmtDelta(delta, suffix);
+      if (neutral || delta === 0) {
+        el.className = 'text-[11px] font-bold px-1.5 py-0.5 rounded-md adm-num-tabular bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+      } else if (delta > 0) {
+        el.className = 'text-[11px] font-bold px-1.5 py-0.5 rounded-md adm-num-tabular bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300';
+      } else {
+        el.className = 'text-[11px] font-bold px-1.5 py-0.5 rounded-md adm-num-tabular bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300';
+      }
+    }
+
+    function admRenderKPIs(activeSnap, activeMetrics, baselineSnap, baselineMetrics) {
+      const t = ADM_I18N[admState.lang];
+      const tot = activeMetrics.totals;
+      const showDelta = Boolean(baselineSnap && baselineMetrics && admState.showCompare);
+      const bTot = showDelta ? baselineMetrics.totals : null;
+
+      document.getElementById('adm-kpi-total-actions').textContent = admFmtNum(tot.totalActions);
+      document.getElementById('adm-kpi-posts-approved').textContent = admFmtNum(tot.postsApproved);
+      document.getElementById('adm-kpi-posts-declined').textContent = admFmtNum(tot.postsDeclined);
+      document.getElementById('adm-kpi-posts-removed').textContent = admFmtNum(tot.postsRemoved);
+      document.getElementById('adm-kpi-decline-rate').textContent = admFmtPct(tot.postDeclineRate);
+      document.getElementById('adm-kpi-members-approved').textContent = admFmtNum(tot.participantsApproved);
+      document.getElementById('adm-kpi-members-declined').textContent = admFmtNum(tot.participantsDeclined);
+      document.getElementById('adm-kpi-top2-share').textContent = admFmtPct(tot.top2SharePct);
+
+      const postShare = tot.totalActions > 0 ? ((tot.postActions / tot.totalActions) * 100).toFixed(1) : '0.0';
+      const partShare = tot.totalActions > 0 ? ((tot.participantActions / tot.totalActions) * 100).toFixed(1) : '0.0';
+      const reviewed = tot.postsApproved + tot.postsDeclined;
+
+      document.getElementById('adm-kpi-total-sub').textContent =
+        `${t.postShort}: ${admFmtNum(tot.postActions)} (${postShare}%) • ${t.partShort}: ${admFmtNum(tot.participantActions)} (${partShare}%)`;
+      document.getElementById('adm-kpi-posts-app-sub').textContent =
+        `${reviewed > 0 ? ((tot.postsApproved / reviewed) * 100).toFixed(1) : '0.0'}% ${t.reviewedOf}`;
+      document.getElementById('adm-kpi-posts-dec-sub').textContent =
+        `${reviewed > 0 ? ((tot.postsDeclined / reviewed) * 100).toFixed(1) : '0.0'}% ${t.reviewedOf}`;
+      document.getElementById('adm-kpi-posts-rem-sub').textContent =
+        `${tot.postActions > 0 ? ((tot.postsRemoved / tot.postActions) * 100).toFixed(1) : '0.0'}% ${t.postShort}`;
+      document.getElementById('adm-kpi-decline-rate-sub').textContent =
+        `${admFmtNum(tot.postsDeclined)} / ${admFmtNum(reviewed)}`;
+      document.getElementById('adm-kpi-part-app-sub').textContent =
+        `${tot.participantActions > 0 ? ((tot.participantsApproved / tot.participantActions) * 100).toFixed(1) : '0.0'}% ${t.partShort}`;
+      document.getElementById('adm-kpi-part-dec-sub').textContent =
+        `${tot.participantActions > 0 ? ((tot.participantsDeclined / tot.participantActions) * 100).toFixed(1) : '0.0'}% ${t.partShort}`;
+      document.getElementById('adm-kpi-top2-sub').textContent =
+        `${tot.top2Names.map(n => n.split(' ')[0]).join(' + ')} (${admFmtNum(tot.top2Sum)})`;
+
+      admApplyDeltaBadge('adm-kpi-total-delta', showDelta ? tot.totalActions - bTot.totalActions : null);
+      admApplyDeltaBadge('adm-kpi-posts-approved-delta', showDelta ? tot.postsApproved - bTot.postsApproved : null);
+      admApplyDeltaBadge('adm-kpi-posts-declined-delta', showDelta ? tot.postsDeclined - bTot.postsDeclined : null, '', true);
+      admApplyDeltaBadge('adm-kpi-posts-removed-delta', showDelta ? tot.postsRemoved - bTot.postsRemoved : null, '', true);
+      admApplyDeltaBadge('adm-kpi-decline-rate-delta', showDelta ? tot.postDeclineRate - bTot.postDeclineRate : null, ` ${t.ppUnit}`, true);
+      admApplyDeltaBadge('adm-kpi-members-approved-delta', showDelta ? tot.participantsApproved - bTot.participantsApproved : null);
+      admApplyDeltaBadge('adm-kpi-members-declined-delta', showDelta ? tot.participantsDeclined - bTot.participantsDeclined : null, '', true);
+      admApplyDeltaBadge('adm-kpi-top2-delta', showDelta ? tot.top2SharePct - bTot.top2SharePct : null, ` ${t.ppUnit}`, true);
+
+      // Update header & footer source references
+      const hdrSub = document.getElementById('adm-hdr-subtitle');
+      if (hdrSub) {
+        hdrSub.textContent = `${activeSnap.sourceFile} • ${admGetSnapshotLabel(activeSnap)}`;
+      }
+      const srcNote = document.getElementById('adm-source-note');
+      if (srcNote) {
+        srcNote.textContent = t.sourceNote(activeSnap.sourceFile, activeSnap.sheetName);
+      }
+      const periodEl = document.getElementById('adm-insights-period');
+      if (periodEl) {
+        periodEl.textContent = admGetSnapshotLabel(activeSnap);
+      }
+    }
+
+    function admRenderInsights(activeSnap, activeMetrics, baselineSnap, baselineMetrics) {
+      const t = ADM_I18N[admState.lang];
+      const tot = activeMetrics.totals;
+      const rows = activeMetrics.rows;
+      const postPct = tot.totalActions > 0 ? ((tot.postActions / tot.totalActions) * 100).toFixed(1) : '0.0';
+      const partPct = tot.totalActions > 0 ? ((tot.participantActions / tot.totalActions) * 100).toFixed(1) : '0.0';
+      const reviewed = tot.postsApproved + tot.postsDeclined;
+
+      const sortedByTotal = [...rows].sort((a, b) => b.totalActions - a.totalActions);
+      const top2 = sortedByTotal.slice(0, 2);
+      const topGatekeeper = [...rows].sort((a, b) => b.postActions - a.postActions)[0];
+      const topWelcomer = [...rows].sort((a, b) => b.participantsApproved - a.participantsApproved)[0];
+      const lowActivityHuman = rows.filter(
+        r => r.roleKey === 'lightSupport' || r.roleKey === 'onboarding'
+      );
+      const activeAccounts = rows.filter(r => r.totalActions >= 15).length;
+
+      let ins1Body = '';
+      let ins2Body = '';
+      let ins3Body = '';
+      let ins4Body = '';
+
+      if (admState.lang === 'si') {
+        ins1Body = `මෙම වාර්තාව තුළ සමස්ත ක්‍රියාමාර්ග <strong>${admFmtNum(tot.totalActions)}</strong>ක් සටහන් වී ඇත. එයින් <strong>${admFmtNum(tot.postActions)}</strong>ක් (${postPct}%) පෝස්ට් නියාමනයටද, <strong>${admFmtNum(tot.participantActions)}</strong>ක් (${partPct}%) නව සාමාජිකයින් පිළිගැනීමටද යොදවා ඇත.`;
+        ins2Body = `පරීක්ෂා කළ පෝස්ට් ${admFmtNum(reviewed)}න් <strong>${admFmtNum(tot.postsDeclined)}</strong>ක් ප්‍රතික්ෂේප කර <strong>${admFmtNum(tot.postsApproved)}</strong>ක් අනුමත කර ඇත. ප්‍රතික්ෂේප අනුපාතය <strong>${admFmtPct(tot.postDeclineRate)}</strong> වන අතර එය අනවශ්‍ය/ස්පෑම් පෝස්ට් පාලනය ශක්තිමත් බව පෙන්වයි.`;
+        ins3Body = `මුළු වැඩ කොටසින් <strong>${admFmtPct(tot.top2SharePct)}</strong>ක් (${admFmtNum(tot.top2Sum)}) ඉහළම පරිපාලකවරුන් 2 දෙනා (${top2.map(x => admEscapeHtml(x.name.split(' ')[0])).join(' &amp; ')}) විසින් ස්වේච්ඡාවෙන් දරයි. වෙහෙස අවම කිරීමට උපස්ථ සහය බෙදා ගැනීම වැදගත් වේ.`;
+        ins4Body = `<strong>${admEscapeHtml(topGatekeeper?.name || '-')}</strong> පෝස්ට් නියාමනයෙන් (${admFmtNum(topGatekeeper?.postActions || 0)}) සහ <strong>${admEscapeHtml(topWelcomer?.name || '-')}</strong> සාමාජික පිළිගැනීමෙන් (${admFmtNum(topWelcomer?.participantsApproved || 0)}) පෙරමුණ ගනී.${lowActivityHuman.length ? ` ${lowActivityHuman.map(x => admEscapeHtml(x.name)).join(', ')} වැනි ගිණුම් සඳහා පැහැදිලි මුර කාලසටහන් සහ මඟ පෙන්වීම් ලබාදීම ප්‍රයෝජනවත් වේ.` : ''}`;
+      } else if (admState.lang === 'ta') {
+        ins1Body = `இந்த நிலைத் தரவில் மொத்தம் <strong>${admFmtNum(tot.totalActions)}</strong> நடவடிக்கைகள் பதிவாகியுள்ளன. இதில் <strong>${admFmtNum(tot.postActions)}</strong> (${postPct}%) பதிவு நடுவர் பணிகளுக்கும், <strong>${admFmtNum(tot.participantActions)}</strong> (${partPct}%) புதிய உறுப்பினர் வரவேற்புக்கும் செலவிடப்பட்டுள்ளன.`;
+        ins2Body = `மதிப்பாய்வு செய்யப்பட்ட ${admFmtNum(reviewed)} பதிவுகளில் <strong>${admFmtNum(tot.postsDeclined)}</strong> நிராகரிக்கப்பட்டு <strong>${admFmtNum(tot.postsApproved)}</strong> அங்கீகரிக்கப்பட்டுள்ளன. <strong>${admFmtPct(tot.postDeclineRate)}</strong> நிராகரிப்பு விகிதம் தரமான உள்ளடக்க வடிகட்டலைக் காட்டுகிறது.`;
+        ins3Body = `மொத்தப் பணிகளில் <strong>${admFmtPct(tot.top2SharePct)}</strong> (${admFmtNum(tot.top2Sum)}) முதல் 2 தன்னார்வ நிர்வாகிகளால் (${top2.map(x => admEscapeHtml(x.name.split(' ')[0])).join(' &amp; ')}) மேற்கொள்ளப்படுகிறது. சோர்வைத் தவிர்க்க மாற்றுப் பணிப் பகிர்வு அவசியம்.`;
+        ins4Body = `<strong>${admEscapeHtml(topGatekeeper?.name || '-')}</strong> பதிவு தணிக்கையிலும் (${admFmtNum(topGatekeeper?.postActions || 0)}), <strong>${admEscapeHtml(topWelcomer?.name || '-')}</strong> உறுப்பினர் வரவேற்பிலும் (${admFmtNum(topWelcomer?.participantsApproved || 0)}) முன்னிலையில் உள்ளனர்.${lowActivityHuman.length ? ` ${lowActivityHuman.map(x => admEscapeHtml(x.name)).join(', ')} போன்ற கணக்குகளுக்கு தெளிவான நேர அட்டவணை மற்றும் வழிகாட்டுதல் வழங்கலாம்.` : ''}`;
+      } else {
+        ins1Body = `The volunteer admin team recorded <strong>${admFmtNum(tot.totalActions)}</strong> total actions in this snapshot: <strong>${admFmtNum(tot.postActions)}</strong> post moderation actions (${postPct}%) and <strong>${admFmtNum(tot.participantActions)}</strong> member decisions (${partPct}%).`;
+        ins2Body = `Out of ${admFmtNum(reviewed)} reviewed posts, <strong>${admFmtNum(tot.postsDeclined)}</strong> were declined and <strong>${admFmtNum(tot.postsApproved)}</strong> were approved — a <strong>${admFmtPct(tot.postDeclineRate)}</strong> decline rate showing disciplined spam &amp; off-topic filtering.`;
+        ins3Body = `<strong>${admFmtPct(tot.top2SharePct)}</strong> of all moderation actions (${admFmtNum(tot.top2Sum)}) were handled by just two unpaid volunteers (${top2.map(x => admEscapeHtml(x.name.split(' ')[0])).join(' &amp; ')}). Encouraging shared shift coverage helps prevent burnout.`;
+        ins4Body = `<strong>${admEscapeHtml(topGatekeeper?.name || '-')}</strong> leads post review (${admFmtNum(topGatekeeper?.postActions || 0)} actions) while <strong>${admEscapeHtml(topWelcomer?.name || '-')}</strong> leads member welcoming (${admFmtNum(topWelcomer?.participantsApproved || 0)} approved).${lowActivityHuman.length ? ` Quieter accounts (${lowActivityHuman.map(x => admEscapeHtml(x.name)).join(', ')}) may benefit from lightweight shift slots or onboarding check-ins.` : ''}`;
+      }
+
+      const cards = [
+        {
+          tag: t.ins1Tag,
+          badge: `${postPct}% / ${partPct}%`,
+          badgeCls: 'bg-emerald-500/20 text-emerald-200',
+          tagCls: 'text-emerald-300',
+          footCls: 'text-emerald-200',
+          title: t.ins1Title,
+          body: ins1Body,
+          footLabel: t.ins1Foot,
+          footVal: `${admFmtNum(tot.postActions)} / ${admFmtNum(tot.participantActions)}`
+        },
+        {
+          tag: t.ins2Tag,
+          badge: admFmtPct(tot.postDeclineRate),
+          badgeCls: 'bg-amber-500/20 text-amber-200',
+          tagCls: 'text-amber-300',
+          footCls: 'text-amber-200',
+          title: t.ins2Title,
+          body: ins2Body,
+          footLabel: t.ins2Foot,
+          footVal: `${admFmtNum(tot.postsDeclined)} + ${admFmtNum(tot.postsRemoved)}`
+        },
+        {
+          tag: t.ins3Tag,
+          badge: admFmtPct(tot.top2SharePct),
+          badgeCls: 'bg-rose-500/20 text-rose-200',
+          tagCls: 'text-rose-300',
+          footCls: 'text-rose-200',
+          title: t.ins3Title,
+          body: ins3Body,
+          footLabel: t.ins3Foot,
+          footVal: top2.map(x => `${x.name.split(' ')[0]} (${admFmtNum(x.totalActions)})`).join(' • ')
+        },
+        {
+          tag: t.ins4Tag,
+          badge: `${activeAccounts}/${rows.length}`,
+          badgeCls: 'bg-sky-500/20 text-sky-200',
+          tagCls: 'text-sky-300',
+          footCls: 'text-sky-200',
+          title: t.ins4Title,
+          body: ins4Body,
+          footLabel: t.ins4Foot,
+          footVal: `${activeAccounts} / ${rows.length}`
+        }
+      ];
+
+      const container = document.getElementById('adm-insight-cards');
+      if (container) {
+        container.innerHTML = cards
+          .map(c => `
+            <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider ${c.tagCls}">${c.tag}</span>
+                  <span class="px-2 py-0.5 rounded-md ${c.badgeCls} text-xs font-bold adm-num-tabular whitespace-nowrap shrink-0">${c.badge}</span>
+                </div>
+                <h3 class="text-base font-bold text-white mb-1.5">${c.title}</h3>
+                <p class="text-xs text-slate-200 leading-relaxed">${c.body}</p>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] ${c.footCls}">
+                <span>${c.footLabel}</span>
+                <span class="font-bold adm-num-tabular text-right">${admEscapeHtml(c.footVal)}</span>
+              </div>
+            </div>
+          `)
+          .join('');
+      }
+
+      const deltaStrip = document.getElementById('adm-delta-strip');
+      if (deltaStrip) {
+        if (baselineSnap && baselineMetrics && admState.showCompare) {
+          const bTot = baselineMetrics.totals;
+          const dTotal = tot.totalActions - bTot.totalActions;
+          const dPost = tot.postActions - bTot.postActions;
+          const dPart = tot.participantActions - bTot.participantActions;
+          const dRate = tot.postDeclineRate - bTot.postDeclineRate;
+          const pctShift = bTot.totalActions > 0 ? ((dTotal / bTot.totalActions) * 100).toFixed(1) : '0.0';
+
+          deltaStrip.classList.remove('hidden');
+          deltaStrip.innerHTML = `
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-extrabold text-amber-300">${t.deltaTitle}:</span>
+                <span class="text-emerald-100 adm-num-tabular">${admEscapeHtml(admGetSnapshotLabel(baselineSnap))} → ${admEscapeHtml(admGetSnapshotLabel(activeSnap))}</span>
+                <span class="text-[11px] text-emerald-200/80">${t.deltaNote}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 adm-num-tabular">
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 font-bold text-white">${t.kpiTotal}: ${admFmtDelta(dTotal)} (${Number(pctShift) >= 0 ? '+' : ''}${pctShift}%)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 font-bold text-amber-200">${t.postShort}: ${admFmtDelta(dPost)}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 font-bold text-sky-200">${t.partShort}: ${admFmtDelta(dPart)}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 font-bold text-rose-200">${t.kpiDeclineRate}: ${admFmtDelta(dRate, ` ${t.ppUnit}`)}</span>
+              </div>
+            </div>
+          `;
+        } else {
+          deltaStrip.classList.add('hidden');
+        }
+      }
+    }
+
+    function admRenderCharts(activeSnap, activeMetrics, baselineSnap, baselineMetrics) {
+      if (typeof Chart === 'undefined') return;
+      if (!activeSnap) activeSnap = admGetActiveSnapshot();
+      if (!activeSnap) return;
+      if (!activeMetrics) activeMetrics = admComputeMetrics(activeSnap);
+      if (baselineSnap === undefined) baselineSnap = admGetBaselineSnapshot();
+      if (baselineSnap && !baselineMetrics) baselineMetrics = admComputeMetrics(baselineSnap);
+      const t = ADM_I18N[admState.lang];
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridColor = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.22)';
+      const tickColor = isDark ? '#cbd5e1' : '#334155';
+
+      const sorted = [...activeMetrics.rows].sort((a, b) => b.totalActions - a.totalActions);
+      const labels = sorted.map(r => r.name);
+
+      // Update Overall Split Progress Bar
+      const tot = activeMetrics.totals;
+      const postPctNum = tot.totalActions > 0 ? (tot.postActions / tot.totalActions) * 100 : 0;
+      const partPctNum = tot.totalActions > 0 ? (tot.participantActions / tot.totalActions) * 100 : 0;
+      const splitPostLbl = document.getElementById('adm-split-post-lbl');
+      const splitPartLbl = document.getElementById('adm-split-part-lbl');
+      const splitPostBar = document.getElementById('adm-split-bar-post');
+      const splitPartBar = document.getElementById('adm-split-bar-part');
+      if (splitPostLbl) splitPostLbl.textContent = `${t.postShort}: ${admFmtNum(tot.postActions)} (${postPctNum.toFixed(1)}%)`;
+      if (splitPartLbl) splitPartLbl.textContent = `${t.partShort}: ${admFmtNum(tot.participantActions)} (${partPctNum.toFixed(1)}%)`;
+      if (splitPostBar) splitPostBar.style.width = `${postPctNum.toFixed(1)}%`;
+      if (splitPartBar) splitPartBar.style.width = `${partPctNum.toFixed(1)}%`;
+
+      // 1. Stacked Horizontal Bar Chart (All 5 Action Columns)
+      const stackedCtx = document.getElementById('admChartStacked');
+      if (stackedCtx) {
+        if (admCharts.stacked) admCharts.stacked.destroy();
+        admCharts.stacked = new Chart(stackedCtx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: t.kpiPostsApp,
+                data: sorted.map(r => r.postsApproved),
+                backgroundColor: '#10b981',
+                borderRadius: 3
+              },
+              {
+                label: t.kpiPostsDec,
+                data: sorted.map(r => r.postsDeclined),
+                backgroundColor: '#f59e0b',
+                borderRadius: 3
+              },
+              {
+                label: t.kpiPostsRem,
+                data: sorted.map(r => r.postsRemoved),
+                backgroundColor: '#f43f5e',
+                borderRadius: 3
+              },
+              {
+                label: t.kpiPartApp,
+                data: sorted.map(r => r.participantsApproved),
+                backgroundColor: '#0ea5e9',
+                borderRadius: 3
+              },
+              {
+                label: t.kpiPartDec,
+                data: sorted.map(r => r.participantsDeclined),
+                backgroundColor: '#8b5cf6',
+                borderRadius: 3
+              }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: tickColor, boxWidth: 11, padding: 10, font: { size: 11, weight: '600' } }
+              },
+              tooltip: {
+                callbacks: {
+                  footer: items => {
+                    const sum = items.reduce((s, it) => s + (it.parsed.x || 0), 0);
+                    return `${t.colTotal}: ${admFmtNum(sum)}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                stacked: true,
+                grid: { color: gridColor },
+                ticks: { color: tickColor, font: { size: 11 } }
+              },
+              y: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { color: tickColor, font: { size: 11, weight: '600' }, autoSkip: false }
+              }
+            }
+          }
+        });
+      }
+
+      // 2. Post Moderation vs. Participant Approval Grouped Bar Chart
+      const splitCtx = document.getElementById('admChartSplit');
+      if (splitCtx) {
+        if (admCharts.split) admCharts.split.destroy();
+        const shortLabels = sorted.map(r => {
+          const parts = r.name.split(' ');
+          return parts[0].length > 14 ? parts[0].slice(0, 14) : parts.slice(0, 2).join(' ');
+        });
+        admCharts.split = new Chart(splitCtx, {
+          type: 'bar',
+          data: {
+            labels: shortLabels,
+            datasets: [
+              {
+                label: t.postShort,
+                data: sorted.map(r => r.postActions),
+                backgroundColor: '#f59e0b',
+                borderRadius: 5
+              },
+              {
+                label: t.partShort,
+                data: sorted.map(r => r.participantActions),
+                backgroundColor: '#0ea5e9',
+                borderRadius: 5
+              }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: tickColor, boxWidth: 11, font: { size: 11, weight: '600' } }
+              },
+              tooltip: {
+                callbacks: {
+                  title: items => sorted[items[0]?.dataIndex]?.name || ''
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: gridColor },
+                ticks: { color: tickColor, font: { size: 11 } }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: tickColor, font: { size: 11, weight: '600' }, autoSkip: false }
+              }
+            }
+          }
+        });
+      }
+
+      // 3. Snapshot Comparison Grouped Bar Chart (Auto-rendered when 2+ snapshots & enabled)
+      const cmpSection = document.getElementById('adm-compare-section');
+      const cmpCtx = document.getElementById('admChartCompare');
+      if (cmpSection && cmpCtx) {
+        if (baselineSnap && baselineMetrics && admState.showCompare) {
+          cmpSection.classList.remove('hidden');
+
+          const activeMap = new Map(activeMetrics.rows.map(r => [r.name, r]));
+          const baseMap = new Map(baselineMetrics.rows.map(r => [r.name, r]));
+          const unionNames = Array.from(new Set([...activeMap.keys(), ...baseMap.keys()]))
+            .sort((a, b) => (activeMap.get(b)?.totalActions || 0) - (activeMap.get(a)?.totalActions || 0));
+
+          const dTotal = activeMetrics.totals.totalActions - baselineMetrics.totals.totalActions;
+          const pill = document.getElementById('adm-compare-pill');
+          if (pill) {
+            pill.innerHTML = `
+              <span class="text-slate-600 dark:text-slate-300">${admFmtNum(baselineMetrics.totals.totalActions)} → ${admFmtNum(activeMetrics.totals.totalActions)}</span>
+              <span class="px-2 py-0.5 rounded-md ${dTotal >= 0 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300'}">${admFmtDelta(dTotal)}</span>
+            `;
+          }
+
+          if (admCharts.compare) admCharts.compare.destroy();
+          admCharts.compare = new Chart(cmpCtx, {
+            type: 'bar',
+            data: {
+              labels: unionNames,
+              datasets: [
+                {
+                  label: admGetSnapshotLabel(baselineSnap),
+                  data: unionNames.map(n => baseMap.get(n)?.totalActions || 0),
+                  backgroundColor: isDark ? 'rgba(148, 163, 184, 0.55)' : 'rgba(100, 116, 139, 0.45)',
+                  borderRadius: 6
+                },
+                {
+                  label: admGetSnapshotLabel(activeSnap),
+                  data: unionNames.map(n => activeMap.get(n)?.totalActions || 0),
+                  backgroundColor: '#10b981',
+                  borderRadius: 6
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: {
+                legend: {
+                  position: 'top',
+                  labels: { color: tickColor, boxWidth: 12, font: { size: 11, weight: '600' } }
+                },
+                tooltip: {
+                  callbacks: {
+                    footer: items => {
+                      if (items.length < 2) return '';
+                      const diff = (items[1].parsed.y || 0) - (items[0].parsed.y || 0);
+                      return `Δ: ${admFmtDelta(diff)}`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  grid: { display: false },
+                  ticks: { color: tickColor, font: { size: 11, weight: '600' }, autoSkip: false }
+                },
+                y: {
+                  grid: { color: gridColor },
+                  ticks: { color: tickColor, font: { size: 11 } }
+                }
+              }
+            }
+          });
+        } else {
+          cmpSection.classList.add('hidden');
+          if (admCharts.compare) {
+            admCharts.compare.destroy();
+            admCharts.compare = null;
+          }
+        }
+      }
+    }
+
+    function admSortTable(key) {
+      if (admState.sortKey === key) {
+        admState.sortAsc = !admState.sortAsc;
+      } else {
+        admState.sortKey = key;
+        admState.sortAsc = key === 'name' || key === 'roleLabel';
+      }
+      document.querySelectorAll('[data-adm-sort]').forEach(el => {
+        const k = el.getAttribute('data-adm-sort');
+        if (k === admState.sortKey) {
+          el.textContent = admState.sortAsc ? '↑' : '↓';
+          el.classList.remove('opacity-60');
+        } else {
+          el.textContent = '↕';
+          el.classList.add('opacity-60');
+        }
+      });
+      admRenderTable();
+    }
+
+    function admRoleBadgeClass(roleKey) {
+      switch (roleKey) {
+        case 'leadAllRounder':
+          return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
+        case 'postGatekeeper':
+          return 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300';
+        case 'memberWelcomer':
+          return 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300';
+        case 'postModerator':
+          return 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300';
+        case 'pageAccount':
+          return 'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300';
+        default:
+          return 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+      }
+    }
+
+    function admRenderTable() {
+      const snap = admGetActiveSnapshot();
+      if (!snap) return;
+      const metrics = admComputeMetrics(snap);
+      const t = ADM_I18N[admState.lang];
+      const tbody = document.getElementById('adm-table-body');
+      const tfoot = document.getElementById('adm-table-foot');
+      const countEl = document.getElementById('adm-table-row-count');
+      if (!tbody) return;
+
+      const query = (document.getElementById('adm-table-search')?.value || '').trim().toLowerCase();
+      const filtered = metrics.rows.filter(r => {
+        if (!query) return true;
+        return (
+          r.name.toLowerCase().includes(query) ||
+          r.roleLabel.toLowerCase().includes(query) ||
+          (ADM_I18N.si.roles[r.roleKey] || '').toLowerCase().includes(query) ||
+          (ADM_I18N.ta.roles[r.roleKey] || '').toLowerCase().includes(query) ||
+          (ADM_I18N.en.roles[r.roleKey] || '').toLowerCase().includes(query)
+        );
+      });
+
+      filtered.sort((a, b) => {
+        let valA = a[admState.sortKey];
+        let valB = b[admState.sortKey];
+        if (admState.sortKey === 'postDeclineRate') {
+          valA = valA === null ? -1 : valA;
+          valB = valB === null ? -1 : valB;
+        }
+        if (typeof valA === 'string') {
+          return admState.sortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return admState.sortAsc ? valA - valB : valB - valA;
+      });
+
+      tbody.innerHTML = filtered
+        .map(r => `
+          <tr class="hover:bg-emerald-50/50 dark:hover:bg-slate-800/60 transition-colors">
+            <td class="px-3.5 py-2.5 font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">${admEscapeHtml(r.name)}</td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${admRoleBadgeClass(r.roleKey)}">
+                ${admEscapeHtml(r.roleLabel)}
+              </span>
+            </td>
+            <td class="px-3 py-2.5 text-right font-semibold text-emerald-700 dark:text-emerald-400">${admFmtNum(r.postsApproved)}</td>
+            <td class="px-3 py-2.5 text-right font-semibold text-amber-700 dark:text-amber-400">${admFmtNum(r.postsDeclined)}</td>
+            <td class="px-3 py-2.5 text-right text-rose-600 dark:text-rose-400">${admFmtNum(r.postsRemoved)}</td>
+            <td class="px-3 py-2.5 text-right font-semibold text-sky-700 dark:text-sky-400">${admFmtNum(r.participantsApproved)}</td>
+            <td class="px-3 py-2.5 text-right text-purple-600 dark:text-purple-400">${admFmtNum(r.participantsDeclined)}</td>
+            <td class="px-3 py-2.5 text-right font-extrabold text-slate-900 dark:text-white">${admFmtNum(r.totalActions)}</td>
+            <td class="px-3 py-2.5 text-right text-slate-600 dark:text-slate-300">${admFmtPct(r.sharePct)}</td>
+            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-700 dark:text-slate-200">${admFmtPct(r.postDeclineRate)}</td>
+          </tr>
+        `)
+        .join('');
+
+      if (tfoot) {
+        const tot = metrics.totals;
+        tfoot.innerHTML = `
+          <tr>
+            <td class="px-3.5 py-2.5 whitespace-nowrap" colspan="2">${admEscapeHtml(t.totalRow)}</td>
+            <td class="px-3 py-2.5 text-right text-emerald-700 dark:text-emerald-400">${admFmtNum(tot.postsApproved)}</td>
+            <td class="px-3 py-2.5 text-right text-amber-700 dark:text-amber-400">${admFmtNum(tot.postsDeclined)}</td>
+            <td class="px-3 py-2.5 text-right text-rose-600 dark:text-rose-400">${admFmtNum(tot.postsRemoved)}</td>
+            <td class="px-3 py-2.5 text-right text-sky-700 dark:text-sky-400">${admFmtNum(tot.participantsApproved)}</td>
+            <td class="px-3 py-2.5 text-right text-purple-600 dark:text-purple-400">${admFmtNum(tot.participantsDeclined)}</td>
+            <td class="px-3 py-2.5 text-right">${admFmtNum(tot.totalActions)}</td>
+            <td class="px-3 py-2.5 text-right">100.0%</td>
+            <td class="px-3.5 py-2.5 text-right">${admFmtPct(tot.postDeclineRate)}</td>
+          </tr>
+        `;
+      }
+
+      if (countEl) {
+        countEl.textContent = t.rowsShown(filtered.length, metrics.rows.length);
+      }
+    }
+
+    function admExportCSV() {
+      const snap = admGetActiveSnapshot();
+      if (!snap) return;
+      const metrics = admComputeMetrics(snap);
+      const t = ADM_I18N[admState.lang];
+
+      const escCsv = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const headers = [
+        'Snapshot Date',
+        'Admin',
+        'Role',
+        'Posts approved',
+        'Posts declined',
+        'Posts removed',
+        'Participants Approved',
+        'Participants Declined',
+        'Total Actions',
+        'Share %',
+        'Post Decline Rate %'
+      ];
+
+      const lines = metrics.rows.map(r => [
+        snap.snapshotDate,
+        r.name,
+        r.roleLabel,
+        r.postsApproved,
+        r.postsDeclined,
+        r.postsRemoved,
+        r.participantsApproved,
+        r.participantsDeclined,
+        r.totalActions,
+        r.sharePct.toFixed(1),
+        r.postDeclineRate === null ? '' : r.postDeclineRate.toFixed(1)
+      ].map(escCsv).join(','));
+
+      // UTF-8 BOM (\uFEFF) ensures Microsoft Excel renders Sinhala & Tamil cleanly
+      const csvBody = '\uFEFF' + [headers.map(escCsv).join(','), ...lines].join('\r\n');
+      const blob = new Blob([csvBody], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Nattandiya_Admins_Insights_${snap.snapshotDate}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      admShowToast(t.toastCsv);
+    }
+
+    function admCopyTextSafely(text, onDone) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onDone).catch(() => admFallbackCopy(text, onDone));
+      } else {
+        admFallbackCopy(text, onDone);
+      }
+    }
+
+    function admFallbackCopy(text, onDone) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-9999px';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Safe ignore
+      }
+      document.body.removeChild(area);
+      if (onDone) onDone();
+    }
+
+    function admCopyTeamSummary() {
+      const snap = admGetActiveSnapshot();
+      if (!snap) return;
+      const metrics = admComputeMetrics(snap);
+      const baselineSnap = admGetBaselineSnapshot();
+      const baselineMetrics = baselineSnap ? admComputeMetrics(baselineSnap) : null;
+      const t = ADM_I18N[admState.lang];
+      const tot = metrics.totals;
+      const snapLabel = admGetSnapshotLabel(snap);
+
+      const topList = [...metrics.rows]
+        .sort((a, b) => b.totalActions - a.totalActions)
+        .slice(0, 3)
+        .map((r, i) => `${i + 1}. ${r.name}: ${admFmtNum(r.totalActions)} (${admFmtPct(r.sharePct)})`)
+        .join('\n');
+
+      let deltaLine = '';
+      if (baselineSnap && baselineMetrics && admState.showCompare) {
+        const dTot = tot.totalActions - baselineMetrics.totals.totalActions;
+        const dRate = tot.postDeclineRate - baselineMetrics.totals.postDeclineRate;
+        if (admState.lang === 'si') {
+          deltaLine = `\n• 📊 ${admGetSnapshotLabel(baselineSnap)} හා සැසඳීම: ${admFmtDelta(dTot)} ක්‍රියාමාර්ග | ප්‍රතික්ෂේප අනුපාතය ${admFmtDelta(dRate, ' pp')}`;
+        } else if (admState.lang === 'ta') {
+          deltaLine = `\n• 📊 ${admGetSnapshotLabel(baselineSnap)} உடன் ஒப்பீடு: ${admFmtDelta(dTot)} நடவடிக்கைகள் | நிராகரிப்பு விகிதம் ${admFmtDelta(dRate, ' pp')}`;
+        } else {
+          deltaLine = `\n• 📊 vs ${admGetSnapshotLabel(baselineSnap)}: ${admFmtDelta(dTot)} actions | Decline rate ${admFmtDelta(dRate, ' pp')}`;
+        }
+      }
+
+      let summary = '';
+      if (admState.lang === 'si') {
+        summary =
+          `🌻 *නාත්තන්ඩිය පරිපාලක කණ්ඩායම් වාර්තාව (${snapLabel})*\n` +
+          `• ⚡ මුළු ක්‍රියාමාර්ග: ${admFmtNum(tot.totalActions)}\n` +
+          `• 📝 පෝස්ට්: අනුමත ${admFmtNum(tot.postsApproved)} | ප්‍රතික්ෂේප ${admFmtNum(tot.postsDeclined)} | ඉවත් ${admFmtNum(tot.postsRemoved)} (ප්‍රතික්ෂේප අනුපාතය ${admFmtPct(tot.postDeclineRate)})\n` +
+          `• 👥 සාමාජිකයින්: අනුමත ${admFmtNum(tot.participantsApproved)} | ප්‍රතික්ෂේප ${admFmtNum(tot.participantsDeclined)}\n` +
+          `• ⚖️ ඉහළම 2 දෙනාගේ බර: ${admFmtPct(tot.top2SharePct)}${deltaLine}\n\n` +
+          `*ප්‍රධාන දායකයින්:*\n${topList}\n\n` +
+          `_සටහන: මෙය ${snap.snapshotDate} දින Snapshot වාර්තාවකි; වෙනත් වාර්තා සමඟ එකතු නොකරන්න._`;
+      } else if (admState.lang === 'ta') {
+        summary =
+          `🌻 *நாத்தாண்டியா நிர்வாகக் குழு அறிக்கை (${snapLabel})*\n` +
+          `• ⚡ மொத்த நடவடிக்கைகள்: ${admFmtNum(tot.totalActions)}\n` +
+          `• 📝 பதிவுகள்: அங்கீகாரம் ${admFmtNum(tot.postsApproved)} | நிராகரிப்பு ${admFmtNum(tot.postsDeclined)} | நீக்கம் ${admFmtNum(tot.postsRemoved)} (நிராகரிப்பு ${admFmtPct(tot.postDeclineRate)})\n` +
+          `• 👥 உறுப்பினர்கள்: அங்கீகாரம் ${admFmtNum(tot.participantsApproved)} | நிராகரிப்பு ${admFmtNum(tot.participantsDeclined)}\n` +
+          `• ⚖️ முதல் 2 பங்கு: ${admFmtPct(tot.top2SharePct)}${deltaLine}\n\n` +
+          `*முதன்மை பங்களிப்பாளர்கள்:*\n${topList}\n\n` +
+          `_குறிப்பு: இது ${snap.snapshotDate} நிலைத் தரவு (Snapshot); பிற அறிக்கைகளுடன் கூட்ட வேண்டாம்._`;
+      } else {
+        summary =
+          `🌻 *Nattandiya Admin Moderation Summary (${snapLabel})*\n` +
+          `• ⚡ Total Actions: ${admFmtNum(tot.totalActions)}\n` +
+          `• 📝 Posts: ${admFmtNum(tot.postsApproved)} approved | ${admFmtNum(tot.postsDeclined)} declined | ${admFmtNum(tot.postsRemoved)} removed (${admFmtPct(tot.postDeclineRate)} decline rate)\n` +
+          `• 👥 Members: ${admFmtNum(tot.participantsApproved)} approved | ${admFmtNum(tot.participantsDeclined)} declined\n` +
+          `• ⚖️ Top 2 Workload Share: ${admFmtPct(tot.top2SharePct)}${deltaLine}\n\n` +
+          `*Top Contributors:*\n${topList}\n\n` +
+          `_Note: Point-in-time snapshot (${snap.snapshotDate}); do not sum across rolling exports._`;
+      }
+
+      admCopyTextSafely(summary, () => admShowToast(t.toastCopied));
+    }
+
+    function admHandleExcelUpload(event) {
+      const file = event.target.files?.[0];
+      const t = ADM_I18N[admState.lang];
+      if (!file || typeof XLSX === 'undefined') return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const targetSheet =
+            workbook.SheetNames.find(n => n.toLowerCase().includes('admin')) ||
+            workbook.SheetNames[0];
+          const sheet = workbook.Sheets[targetSheet];
+          const rows = XLSX.utils.sheet_to_json(sheet, { defval: 0 });
+
+          const parsedAdmins = rows
+            .filter(r => r.Admin !== undefined && String(r.Admin).trim() !== '')
+            .map(r => ({
+              name: String(r.Admin).trim(),
+              postsApproved: Number(r['Posts approved']) || 0,
+              postsDeclined: Number(r['Posts declined']) || 0,
+              postsRemoved: Number(r['Posts removed']) || 0,
+              participantsApproved: Number(r['Participants Approved']) || 0,
+              participantsDeclined: Number(r['Participants Declined']) || 0
+            }));
+
+          if (!parsedAdmins.length) {
+            admShowToast(t.toastXlsxError);
+            return;
+          }
+
+          const dateMatch = file.name.match(/(\d{1,2})-(\d{1,2})-(\d{4})/);
+          const isoDate = dateMatch
+            ? `${dateMatch[3]}-${dateMatch[1].padStart(2, '0')}-${dateMatch[2].padStart(2, '0')}`
+            : new Date().toISOString().slice(0, 10);
+
+          const previewId = `preview-${Date.now()}`;
+          admState.previewSnapshots = [
+            {
+              id: previewId,
+              snapshotDate: isoDate,
+              sourceFile: file.name,
+              sheetName: targetSheet,
+              isPreview: true,
+              labels: {
+                si: `${isoDate} (${file.name})`,
+                ta: `${isoDate} (${file.name})`,
+                en: `${isoDate} (${file.name})`
+              },
+              admins: parsedAdmins
+            }
+          ];
+          admState.activeSnapshotId = previewId;
+          admPopulateSnapshotSelectors();
+          admRenderDashboard();
+          admShowToast(t.toastXlsxLoaded);
+        } catch (err) {
+          console.error('Excel preview parse error:', err);
+          admShowToast(t.toastXlsxError);
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function admClearPreview() {
+      admState.previewSnapshots = [];
+      const list = admGetSnapshots();
+      admState.activeSnapshotId = list.length ? list[list.length - 1].id : null;
+      admPopulateSnapshotSelectors();
+      admRenderDashboard();
+      admShowToast(ADM_I18N[admState.lang].toastPreviewCleared);
+    }
+
+    function admRenderDashboard() {
+      const activeSnap = admGetActiveSnapshot();
+      if (!activeSnap) return;
+      const activeMetrics = admComputeMetrics(activeSnap);
+      const baselineSnap = admGetBaselineSnapshot();
+      const baselineMetrics = baselineSnap ? admComputeMetrics(baselineSnap) : null;
+
+      admRenderKPIs(activeSnap, activeMetrics, baselineSnap, baselineMetrics);
+      admRenderInsights(activeSnap, activeMetrics, baselineSnap, baselineMetrics);
+      admRenderCharts(activeSnap, activeMetrics, baselineSnap, baselineMetrics);
+      admRenderTable();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const list = admGetSnapshots();
+      if (list.length) {
+        admState.activeSnapshotId = list[list.length - 1].id;
+        if (list.length >= 2) {
+          admState.baselineSnapshotId = list[list.length - 2].id;
+        }
+      }
+      admSetLanguage('si');
+    });
+  </script>
+</body>
+</html>

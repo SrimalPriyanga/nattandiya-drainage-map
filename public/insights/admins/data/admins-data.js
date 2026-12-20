@@ -1,0 +1,150 @@
+/**
+ * Nattandiya Community Group — Admins & Moderators Snapshot Data
+ *
+ * Each entry in `window.ADMINS_SNAPSHOTS` is a point-in-time export of the
+ * Facebook Group Insights "Admins and Moderators" sheet.
+ *
+ * IMPORTANT: Do NOT sum multiple snapshots together. Facebook's Admins and
+ * Moderators exports contain no explicit start/end window timestamps and
+ * separate exports may reflect overlapping rolling windows.
+ */
+window.ADMINS_SNAPSHOTS = [
+  {
+    id: "2026-11-21",
+    snapshotDate: "2026-11-21",
+    sourceFile: "Facebook_Group_Insights_11-21-2026.xlsx",
+    sheetName: "Admins and Moderators",
+    labels: {
+      si: "2026 නොවැ. 21 වාර්තාව (Snapshot)",
+      ta: "2026 நவ. 21 நிலைத் தரவு (Snapshot)",
+      en: "Nov 21, 2026 Snapshot"
+    },
+    admins: [
+      {
+        name: "Srimal Priyanga",
+        postsApproved: 72,
+        postsDeclined: 32,
+        postsRemoved: 4,
+        participantsApproved: 199,
+        participantsDeclined: 1
+      },
+      {
+        name: "Lihini Tharuka Nikawela",
+        postsApproved: 59,
+        postsDeclined: 109,
+        postsRemoved: 2,
+        participantsApproved: 38,
+        participantsDeclined: 0
+      },
+      {
+        name: "Roshan Chaminda",
+        postsApproved: 32,
+        postsDeclined: 3,
+        postsRemoved: 0,
+        participantsApproved: 7,
+        participantsDeclined: 0
+      },
+      {
+        name: "Shanaka Malinda",
+        postsApproved: 29,
+        postsDeclined: 19,
+        postsRemoved: 1,
+        participantsApproved: 110,
+        participantsDeclined: 1
+      },
+      {
+        name: "Nattandiya නාත්තන්ඩිය நாத்தாண்டியா",
+        postsApproved: 11,
+        postsDeclined: 21,
+        postsRemoved: 0,
+        participantsApproved: 1,
+        participantsDeclined: 0
+      },
+      {
+        name: "Isuru Kaweesha",
+        postsApproved: 2,
+        postsDeclined: 0,
+        postsRemoved: 1,
+        participantsApproved: 0,
+        participantsDeclined: 1
+      },
+      {
+        name: "Udara Sithijaya Silva",
+        postsApproved: 0,
+        postsDeclined: 0,
+        postsRemoved: 1,
+        participantsApproved: 137,
+        participantsDeclined: 0
+      }
+    ]
+  },
+  {
+    id: "2026-12-20",
+    snapshotDate: "2026-12-20",
+    sourceFile: "Facebook_Group_Insights_Admins_12-20-2026.xlsx",
+    sheetName: "Admins and Moderators",
+    labels: {
+      si: "2026 දෙසැ. 20 වාර්තාව (Snapshot)",
+      ta: "2026 டிச. 20 நிலைத் தரவு (Snapshot)",
+      en: "Dec 20, 2026 Snapshot"
+    },
+    admins: [
+      {
+        name: "Srimal Priyanga",
+        postsApproved: 205,
+        postsDeclined: 114,
+        postsRemoved: 11,
+        participantsApproved: 440,
+        participantsDeclined: 2
+      },
+      {
+        name: "Lihini Tharuka Nikawela",
+        postsApproved: 119,
+        postsDeclined: 798,
+        postsRemoved: 7,
+        participantsApproved: 1,
+        participantsDeclined: 0
+      },
+      {
+        name: "Roshan Chaminda",
+        postsApproved: 71,
+        postsDeclined: 12,
+        postsRemoved: 0,
+        participantsApproved: 0,
+        participantsDeclined: 0
+      },
+      {
+        name: "Udara Sithijaya Silva",
+        postsApproved: 35,
+        postsDeclined: 5,
+        postsRemoved: 1,
+        participantsApproved: 54,
+        participantsDeclined: 0
+      },
+      {
+        name: "Shanaka Malinda",
+        postsApproved: 18,
+        postsDeclined: 3,
+        postsRemoved: 1,
+        participantsApproved: 84,
+        participantsDeclined: 1
+      },
+      {
+        name: "Nattandiya නාත්තන්ඩිය நாத்தாண்டியா",
+        postsApproved: 11,
+        postsDeclined: 21,
+        postsRemoved: 0,
+        participantsApproved: 1,
+        participantsDeclined: 0
+      },
+      {
+        name: "Isuru Kaweesha",
+        postsApproved: 0,
+        postsDeclined: 0,
+        postsRemoved: 1,
+        participantsApproved: 3,
+        participantsDeclined: 1
+      }
+    ]
+  }
+];
