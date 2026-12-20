@@ -6,7 +6,10 @@
   "redirects": [
     { "source": "/", "destination": "/nattandiya/", "permanent": false },
     { "source": "/nattandiya", "destination": "/nattandiya/", "permanent": true },
-    { "source": "/nattandiya/insights", "destination": "/nattandiya/insights/", "permanent": true }
+    { "source": "/nattandiya/insights", "destination": "/nattandiya/insights/", "permanent": true },
+    { "source": "/nattandiya/insights/admins", "destination": "/nattandiya/insights/admins/", "permanent": true },
+    { "source": "/nattandiya/insights/admin", "destination": "/nattandiya/insights/admins/", "permanent": true },
+    { "source": "/nattandiya/insights/admin/:path*", "destination": "/nattandiya/insights/admins/:path*", "permanent": true }
   ],
   "rewrites": [
     { "source": "/nattandiya/((?!assets/|insights(?:/|$)).*)", "destination": "/nattandiya/index.html" }
