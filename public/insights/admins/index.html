@@ -21,10 +21,21 @@
   <!-- SheetJS (XLSX) for optional local .xlsx snapshot preview in browser memory -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
-  <!-- Decoupled Snapshot Data Module -->
+  <!-- Decoupled Verified 2026 Monthly Admins Data Module -->
   <script src="./data/admins-data.js"></script>
 
   <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('nattandiya_insights_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) { /* safe ignore */ }
+    })();
+
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -224,12 +235,12 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6">
 
       <!-- ===================================================================
-           SNAPSHOT CAVEAT BANNER (Rolling Window Non-Summability Warning)
+           VERIFIED MONTHLY CALENDAR DATA BANNER
       ==================================================================== -->
-      <div id="adm-caveat-banner" class="rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 px-4 py-3 flex items-start gap-3">
-        <span class="text-base sm:text-lg shrink-0 mt-0.5" aria-hidden="true">ℹ️</span>
-        <div class="text-xs text-amber-950 dark:text-amber-100 leading-relaxed">
-          <span id="adm-caveat-title" class="font-extrabold">දත්ත සටහන (Snapshot Caveat):</span>
+      <div id="adm-caveat-banner" class="rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60 px-4 py-3 flex items-start gap-3">
+        <span class="text-base sm:text-lg shrink-0 mt-0.5" aria-hidden="true">✅</span>
+        <div class="text-xs text-emerald-950 dark:text-emerald-100 leading-relaxed">
+          <span id="adm-caveat-title" class="font-extrabold">සත්‍යාපිත මාසික දත්ත:</span>
           <span id="adm-caveat-text"></span>
         </div>
       </div>
@@ -502,6 +513,51 @@
       </section>
 
       <!-- ===================================================================
+           SECTION 3B: 12-MONTH ADMIN WORKLOAD & POST DECLINE RATE TREND
+      ==================================================================== -->
+      <section id="adm-trend-section" class="rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 mb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="adm-trend-tag" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+                2026 12-Month Trajectory
+              </span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
+                Dec* = Nov 30–Dec 18 (19d)
+              </span>
+            </div>
+            <h2 id="adm-trend-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+              2026 මාසික පරිපාලක වැඩ බර සහ පෝස්ට් ප්‍රතික්ෂේප අනුපාත ප්‍රවණතාව
+            </h2>
+            <p id="adm-trend-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              H1 Lihini-ප්‍රධාන ශ්‍රමය → ජූලි–ඔක් සමබර කණ්ඩායම (Top 2: 48.3%–65.5%) → නොවැ අඩුවීම (466) → දෙසැ දැඩි පෙරහන (68.9%)
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4 text-[11px] adm-num-tabular" id="adm-trend-milestones">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 px-3 py-2">
+            <span class="font-bold text-emerald-600 dark:text-emerald-400 block">H1 (Jan–Jun)</span>
+            <span id="adm-mile-h1" class="text-slate-700 dark:text-slate-200 font-semibold">Lihini-led • Jun peak 2,922</span>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 px-3 py-2">
+            <span class="font-bold text-sky-600 dark:text-sky-400 block">Jul–Oct</span>
+            <span id="adm-mile-q3" class="text-slate-700 dark:text-slate-200 font-semibold">Balanced • Top 2: 48.3%–65.5%</span>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 px-3 py-2">
+            <span class="font-bold text-slate-600 dark:text-slate-300 block">Nov 2026</span>
+            <span id="adm-mile-nov" class="text-slate-700 dark:text-slate-200 font-semibold">Low volume • 466 actions</span>
+          </div>
+          <div class="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 px-3 py-2">
+            <span class="font-bold text-amber-700 dark:text-amber-300 block">Dec* (Nov 30–Dec 18)</span>
+            <span id="adm-mile-dec" class="text-slate-800 dark:text-amber-100 font-semibold">Tightening • 68.9% decline</span>
+          </div>
+        </div>
+        <div class="relative h-72 sm:h-80 w-full touch-pan-y">
+          <canvas id="admChartMonthlyTrend"></canvas>
+        </div>
+      </section>
+
+      <!-- ===================================================================
            SECTION 4: SNAPSHOT COMPARISON CHART (AUTO-SHOWN WHEN 2+ SNAPSHOTS)
       ==================================================================== -->
       <section id="adm-compare-section" class="hidden rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -521,7 +577,7 @@
             <!-- Populated dynamically -->
           </div>
         </div>
-        <div class="relative h-72 sm:h-80 w-full touch-pan-y">
+        <div id="adm-compare-chart-wrap" class="relative w-full touch-pan-y" style="height: 360px;">
           <canvas id="admChartCompare"></canvas>
         </div>
       </section>
@@ -615,29 +671,29 @@
 
         <div class="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-slate-500 dark:text-slate-400">
           <span id="adm-table-row-count">පෙන්වන පේළි ගණන: 7 / 7</span>
-          <span id="adm-source-note">මූලාශ්‍රය: Facebook_Group_Insights_Admins_12-20-2026.xlsx (Admins and Moderators)</span>
+          <span id="adm-source-note">මූලාශ්‍රය: 12 Dec 19 Facebook_Group_Insights_12-20-2026.xlsx (Admins and Moderators)</span>
         </div>
       </section>
 
       <!-- ===================================================================
-           SECTION 6: ALL-TIME COMBINED RESULTS & RANKINGS (ALL MONTHS)
+           SECTION 6: 2026 FULL-YEAR COMBINED RESULTS & RANKINGS (YTD)
       ==================================================================== -->
       <section id="adm-alltime-section" aria-labelledby="adm-alltime-heading" class="rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-6 border border-emerald-200/80 dark:border-emerald-900/60 shadow-sm">
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 mb-4">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <span id="adm-alltime-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
-                All-Time Combined
+                2026 YTD Combined
               </span>
               <span id="adm-alltime-snapshots-pill" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 adm-num-tabular">
-                3 Snapshots
+                12 Monthly Reports
               </span>
             </div>
             <h2 id="adm-alltime-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
-              සියලුම මාසවල ඒකාබද්ධ ප්‍රතිඵල සහ සමස්ත ශ්‍රේණිගත කිරීම (All-Time)
+              2026 සම්පූර්ණ වසරේ ඒකාබද්ධ ප්‍රතිඵල (YTD: ජන–දෙසැ 18)
             </h2>
             <p id="adm-alltime-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              පවතින සියලුම මාසික වාර්තා (Snapshots) එකතු කර ගණනය කළ සමස්ත කාර්යසාධනය සහ ස්ථාන
+              2026 මාසික වාර්තා 12 (පරිපාලකයින් 9 දෙනා) එකතු කර ගණනය කළ සම්පූර්ණ වසරේ කාර්යසාධනය
             </p>
           </div>
 
@@ -774,8 +830,8 @@
         uploadLabel: ".xlsx පෙරදසුන",
         clearPreview: "පෙරදසුන ඉවත් කරන්න",
         shareBtn: "කණ්ඩායමට බෙදාගන්න",
-        caveatTitle: "දත්ත සටහන (Snapshot Caveat):",
-        caveatText: "Facebook Group Insights හි 'Admins and Moderators' වාර්තාවල ආරම්භක/අවසන් දින සඳහන් නොවන අතර, වෙනස් දිනවල ලබාගත් වාර්තා එකම කාල පරාසයක් ආවරණය විය හැක (rolling window). එබැවින් එක් එක් ගොනුව එම දිනයට අදාළ ස්ථිර සටහනක් (Point-in-time Snapshot) ලෙස පමණක් සලකන්න — වාර්තා කිහිපයක් එකට එකතු නොකරන්න.",
+        caveatTitle: "සත්‍යාපිත මාසික දත්ත:",
+        caveatText: "සත්‍යාපිත මාසික දින දර්ශන දත්ත (2026 ජනවාරි–නොවැම්බර් අතිච්ඡාදනය නොවන මාසික වාර්තා; දෙසැම්බර් අපනයනය: නොවැ. 30–දෙසැ. 18, දින 1ක මායිම් අතිච්ඡාදන සටහනක් සහිතයි).",
         kpiTotal: "මුළු ක්‍රියාමාර්ග",
         kpiPostsApp: "අනුමත කළ පෝස්ට්",
         kpiPostsDec: "ප්‍රතික්ෂේප කළ පෝස්ට්",
@@ -791,7 +847,7 @@
         noChanges: "මූලික වාර්තාව",
         insightBadge: "මෙහෙයුම් තීක්ෂ්ණ බුද්ධිය • Operational Insights",
         insightHeading: "ස්වේච්ඡා පරිපාලක කණ්ඩායමේ දායකත්වය සහ කාර්යභාර සමතුලිතතාව",
-        insightPeriodLbl: "සක්‍රීය වාර්තා දිනය:",
+        insightPeriodLbl: "සක්‍රීය වාර්තා කාලසීමාව:",
         ins1Tag: "⚡ සමස්ත මෙහෙයුම් පරිමාව",
         ins1Title: "පෝස්ට් නියාමනය සහ සාමාජික පිළිගැනීම",
         ins1Foot: "පෝස්ට් vs සාමාජික අනුපාතය:",
@@ -804,15 +860,25 @@
         ins4Tag: "🤝 කණ්ඩායම් විශේෂීකරණය සහ සහය",
         ins4Title: "භූමිකා බෙදී යාම සහ ඉදිරි පියවර",
         ins4Foot: "සක්‍රීය ගිණුම් / මුළු ගිණුම්:",
-        deltaTitle: "📊 පෙර වාර්තාවට සාපේක්ෂ වෙනස",
-        deltaNote: "(වෙනස් rolling windows විය හැකි බැවින් ප්‍රවණතා දර්ශකයක් ලෙස පමණක් සලකන්න)",
+        deltaTitle: "📊 මාසික සංසන්දන වෙනස",
+        deltaNote: "(දෙසැම්බර් අපනයනය නොවැ 30–දෙසැ 18 දින 19කි; ජන–නොවැ සම්පූර්ණ මාස වේ)",
         chart1Tag: "ප්‍රස්තාර 1 • ක්‍රියාමාර්ග 5 බෙදී යාම",
         chart1Title: "පරිපාලකවරුන් අනුව සියලුම ක්‍රියාමාර්ග 5හි බෙදී යාම",
         chart1Desc: "පෝස්ට් අනුමත, ප්‍රතික්ෂේප, ඉවත් කිරීම් සහ සාමාජික අනුමත/ප්‍රතික්ෂේප දායකත්වය",
         chart2Tag: "ප්‍රස්තාර 2 • කාර්යභාර බෙදී යාම",
         chart2Title: "පෝස්ට් නියාමනය vs සාමාජික පිළිගැනීම",
         chart2Desc: "එක් එක් පරිපාලකවරයා වැඩි අවධානයක් යොමු කර ඇති අංශය",
-        chart3Tag: "ප්‍රස්තාර 3 • Snapshot සංසන්දනය",
+        trendTag: "2026 මාස 12 ප්‍රවණතාව",
+        trendTitle: "2026 මාසික පරිපාලක වැඩ බර සහ පෝස්ට් ප්‍රතික්ෂේප අනුපාත ප්‍රවණතාව",
+        trendDesc: "H1 Lihini-ප්‍රධාන ශ්‍රමය → ජූලි–ඔක් සමබර කණ්ඩායම (Top 2: 48.3%–65.5%) → නොවැ අඩුවීම (466) → දෙසැ දැඩි පෙරහන (68.9%)",
+        trendLihini: "Lihini Tharuka Nikawela",
+        trendRest: "සෙසු කණ්ඩායම (8 දෙනා)",
+        trendDeclineRate: "පෝස්ට් ප්‍රතික්ෂේප අනුපාතය %",
+        mileH1: "Lihini-ප්‍රධාන • ජූනි උපරිමය 2,922",
+        mileQ3: "සමබර කණ්ඩායම • Top 2: 48.3%–65.5%",
+        mileNov: "අඩු පරිමාව • ක්‍රියාමාර්ග 466",
+        mileDec: "දැඩි පෙරහන • 68.9% ප්‍රතික්ෂේප",
+        chart3Tag: "ප්‍රස්තාර 3 • මාස දෙකක් සංසන්දනය",
         chart3Title: "වාර්තා දෙක අතර මුළු ක්‍රියාමාර්ග සංසන්දනය",
         chart3Desc: "පෙර වාර්තාව සහ සක්‍රීය වාර්තාව අතර එක් එක් පරිපාලකවරයාගේ මුළු දායකත්ව වෙනස",
         tableTitle: "පරිපාලක සහ නියාමක සම්පූර්ණ වගුව",
@@ -829,7 +895,7 @@
         colTotal: "මුළු ක්‍රියාමාර්ග",
         colShare: "දායකත්ව %",
         colDRate: "ප්‍රතික්ෂේප %",
-        totalRow: "මුළු එකතුව (Snapshot Total)",
+        totalRow: "මුළු එකතුව (Monthly Total)",
         rowsShown: (a, b) => `පෙන්වන පේළි ගණන: ${a} / ${b}`,
         sourceNote: (file, sheet) => `මූලාශ්‍රය: ${file} (${sheet})`,
         footerTag: "ප්‍රජාව විසින් ප්‍රජාව ගොඩනගා ගනිමු 🌻",
@@ -865,19 +931,19 @@
         topVoiceLabel: "Top voice",
         actionsWord: "ක්‍රියාමාර්ග",
         rankingMonthLbl: "මාසික වාර්තාව තෝරන්න:",
-        allTimeBadge: "සමස්ත ඒකාබද්ධ වාර්තාව • All-Time",
-        allTimeHeading: "සියලුම මාසවල ඒකාබද්ධ ප්‍රතිඵල සහ සමස්ත ශ්‍රේණිගත කිරීම (All-Time)",
-        allTimeDesc: "පවතින සියලුම මාසික වාර්තා (Snapshots) එකතු කර ගණනය කළ සමස්ත කාර්යසාධනය සහ ස්ථාන",
-        allTimeSearchPlaceholder: "සමස්ත වගුවේ සොයන්න...",
-        allTimeCsv: "All-Time CSV",
-        allTimeColMonths: "වාර්තා",
-        allTimeTotalRow: "සමස්ත මුළු එකතුව (All-Time Combined)",
-        allTimeSnapshotsCount: n => `වාර්තා ${n}ක් ඒකාබද්ධයි`,
-        allTimeCaveat: labels => `සටහන: ලබාගත හැකි වාර්තා (${labels}) එකතු කර සමස්ත අගයන් පෙන්වයි; Facebook rolling windows අතිච්ඡාදනය විය හැක.`,
-        allTimeSumTotal: "සමස්ත මුළු ක්‍රියාමාර්ග",
-        allTimeSumPosts: "සමස්ත පෝස්ට් ක්‍රියාමාර්ග",
-        allTimeSumPart: "සමස්ත සාමාජික ක්‍රියාමාර්ග",
-        allTimeSumDecline: "සමස්ත ප්‍රතික්ෂේප අනුපාතය"
+        allTimeBadge: "2026 YTD ඒකාබද්ධ වාර්තාව",
+        allTimeHeading: "2026 සම්පූර්ණ වසරේ ඒකාබද්ධ ප්‍රතිඵල (YTD: ජන–දෙසැ 18)",
+        allTimeDesc: "සත්‍යාපිත 2026 මාසික වාර්තා 12 (පරිපාලකයින් 9 දෙනා) එකතු කර ගණනය කළ සමස්ත කාර්යසාධනය",
+        allTimeSearchPlaceholder: "2026 YTD වගුවේ සොයන්න...",
+        allTimeCsv: "2026 YTD CSV",
+        allTimeColMonths: "මාස",
+        allTimeTotalRow: "2026 මුළු එකතුව (YTD Combined)",
+        allTimeSnapshotsCount: n => `මාසික වාර්තා ${n}ක් (YTD)`,
+        allTimeCaveat: () => "සටහන: 2026 ජන–නොවැ අතිච්ඡාදනය නොවන මාසික වාර්තා 11 + දෙසැම්බර් (නොවැ 30–දෙසැ 18, දින 1ක මායිම් සටහන) ඒකාබද්ධ කර ඇත.",
+        allTimeSumTotal: "2026 YTD මුළු ක්‍රියාමාර්ග",
+        allTimeSumPosts: "2026 පෝස්ට් ක්‍රියාමාර්ග",
+        allTimeSumPart: "2026 සාමාජික ක්‍රියාමාර්ග",
+        allTimeSumDecline: "2026 බරිත ප්‍රතික්ෂේප අනුපාතය"
       },
       ta: {
         docTitle: "நாத்தாண்டியா நிர்வாகி & நடுவர் தரவுப் பலகை | Nattandiya Admins Insights",
@@ -885,15 +951,15 @@
         hdrBadge: "நிர்வாகிகள் அறிக்கை",
         previewBadge: "தற்காலிக .xlsx முன்னோட்டம்",
         backPublic: "பொதுப் பகுப்பாய்வுப் பலகை",
-        snapshotLabel: "நிலைத் தரவு திகதி:",
+        snapshotLabel: "மாதாந்திர அறிக்கை:",
         compareActive: "ஒப்பீடு செயலில்",
         compareOff: "ஒப்பீடு நிறுத்தப்பட்டது",
         vsLabel: "எதிர்:",
         uploadLabel: ".xlsx முன்னோட்டம்",
         clearPreview: "முன்னோட்டத்தை நீக்கு",
         shareBtn: "குழுவுடன் பகிர்க",
-        caveatTitle: "தரவுக் குறிப்பு (Snapshot Caveat):",
-        caveatText: "Facebook Group Insights 'Admins and Moderators' கோப்புகளில் தொடக்க/முடிவு திகதிகள் குறிப்பிடப்படாததால், வெவ்வேறு திகதிகளின் தரவுகள் ஒரே கால அளவைக் கொண்டிருக்கலாம் (rolling window). எனவே ஒவ்வொரு கோப்பையும் அத்திகதிக்கான நிலைத் தரவாக (Point-in-time Snapshot) மட்டுமே கருதவும் — பல அறிக்கைகளைக் கூட்ட வேண்டாம்.",
+        caveatTitle: "சரிபார்க்கப்பட்ட மாதாந்திரத் தரவு:",
+        caveatText: "சரிபார்க்கப்பட்ட மாதாந்திர நாட்காட்டித் தரவு (2026 ஜன–நவ ஒன்றோடு ஒன்று கலக்காதவை; டிசம்பர் ஏற்றுமதி: நவ 30–டிச 18, 1-நாள் எல்லைப் பொதுக்குறிப்புடன்).",
         kpiTotal: "மொத்த நடவடிக்கைகள்",
         kpiPostsApp: "அங்கீகரித்த பதிவுகள்",
         kpiPostsDec: "நிராகரித்த பதிவுகள்",
@@ -906,10 +972,10 @@
         partShort: "உறுப்பினர்கள்",
         reviewedOf: "மதிப்பாய்வு செய்த பதிவுகள்",
         ofTotal: "மொத்தத்தில்",
-        noChanges: "அடிப்படை நிலைத் தரவு",
+        noChanges: "அடிப்படை அறிக்கை",
         insightBadge: "செயல்பாட்டு நுண்ணறிவுகள் • Operational Insights",
         insightHeading: "தன்னார்வ நிர்வாகக் குழுவின் பங்களிப்பு மற்றும் பணிப் பகிர்வு",
-        insightPeriodLbl: "செயலில் உள்ள நிலைத் தரவு:",
+        insightPeriodLbl: "செயலில் உள்ள காலம்:",
         ins1Tag: "⚡ மொத்த செயல்பாட்டு அளவு",
         ins1Title: "பதிவு தணிக்கை மற்றும் உறுப்பினர் வரவேற்பு",
         ins1Foot: "பதிவுகள் vs உறுப்பினர்கள்:",
@@ -922,17 +988,27 @@
         ins4Tag: "🤝 குழுப் பொறுப்பு & ஆதரவு",
         ins4Title: "பணிப் பிரிவு மற்றும் அடுத்த கட்ட ஆலோசனை",
         ins4Foot: "செயலில் உள்ள கணக்குகள்:",
-        deltaTitle: "📊 முந்தைய நிலைத் தரவுடன் மாற்றம்",
-        deltaNote: "(rolling windows ஒன்றாக இருக்கலாம் என்பதால் போக்கு வழிகாட்டியாக மட்டுமே பார்க்கவும்)",
+        deltaTitle: "📊 மாதாந்திர மாற்றம்",
+        deltaNote: "(டிசம்பர் ஏற்றுமதி நவ 30–டிச 18 ஆகிய 19 நாட்களைக் கொண்டது; ஜன–நவ முழு மாதங்கள்)",
         chart1Tag: "வரைபடம் 1 • 5 நடவடிக்கைகளின் விவரம்",
         chart1Title: "நிர்வாகிகள் வாரியாக 5 நடவடிக்கைகளின் பகிர்வு",
         chart1Desc: "பதிவு அங்கீகாரம், நிராகரிப்பு, நீக்கம் மற்றும் உறுப்பினர் அங்கீகாரம்/நிராகரிப்பு",
         chart2Tag: "வரைபடம் 2 • பணி கவனம்",
         chart2Title: "பதிவு நடுவர் பணி vs உறுப்பினர் வரவேற்பு",
         chart2Desc: "ஒவ்வொரு நிர்வாகியும் அதிகம் கவனம் செலுத்தும் பணிப் பிரிவு",
-        chart3Tag: "வரைபடம் 3 • நிலைத் தரவு ஒப்பீடு",
-        chart3Title: "இரு நிலைத் தரவுகளுக்கிடையிலான மொத்த நடவடிக்கைகள்",
-        chart3Desc: "முந்தைய மற்றும் தற்போதைய நிலைத் தரவுகளில் ஒவ்வொரு நிர்வாகியின் பங்களிப்பு மாற்றம்",
+        trendTag: "2026 12-மாதப் போக்கு",
+        trendTitle: "2026 மாதாந்திர நிர்வாகப் பணிச்சுமை மற்றும் நிராகரிப்பு விகிதப் போக்கு",
+        trendDesc: "H1 Lihini-முதன்மைப் பணி → ஜூலை–அக் சமநிலை (Top 2: 48.3%–65.5%) → நவ குறைவு (466) → டிச கடுமை (68.9%)",
+        trendLihini: "Lihini Tharuka Nikawela",
+        trendRest: "பிற குழுவினர் (8 பேர்)",
+        trendDeclineRate: "பதிவு நிராகரிப்பு விகிதம் %",
+        mileH1: "Lihini-முதன்மை • ஜூன் உச்சம் 2,922",
+        mileQ3: "சமநிலை • Top 2: 48.3%–65.5%",
+        mileNov: "குறைந்த அளவு • 466 நடவடிக்கைகள்",
+        mileDec: "கடுமையான தணிக்கை • 68.9% நிராகரிப்பு",
+        chart3Tag: "வரைபடம் 3 • மாத ஒப்பீடு",
+        chart3Title: "இரு மாதங்களுக்கிடையிலான மொத்த நடவடிக்கைகள்",
+        chart3Desc: "ஒப்பிடப்பட்ட மற்றும் தற்போதைய மாதங்களில் ஒவ்வொரு நிர்வாகியின் பங்களிப்பு",
         tableTitle: "நிர்வாகிகள் & நடுவர்கள் முழு அட்டவணை",
         tableDesc: "எந்தவொரு நெடுவரிசையையும் கிளிக் செய்து வரிசைப்படுத்தலாம்",
         searchPlaceholder: "பெயர் அல்லது பொறுப்பைத் தேடுக...",
@@ -947,7 +1023,7 @@
         colTotal: "மொத்த நடவடிக்கைகள்",
         colShare: "பங்கு %",
         colDRate: "நிராகரிப்பு %",
-        totalRow: "மொத்தம் (Snapshot Total)",
+        totalRow: "மொத்தம் (Monthly Total)",
         rowsShown: (a, b) => `காட்டப்படும் வரிசைகள்: ${a} / ${b}`,
         sourceNote: (file, sheet) => `மூலம்: ${file} (${sheet})`,
         footerTag: "சமூகத்தால் சமூகத்தைக் கட்டியெழுப்புவோம் 🌻",
@@ -970,7 +1046,7 @@
         ppUnit: "pp",
         rankingBadge: "மாதாந்திர தரவரிசை",
         rankingHeading: "மாதாந்திர நிர்வாகி & நடுவர் தரவரிசை",
-        rankingDesc: "தற்போதைய நிலைத் தரவின் அடிப்படையில் ஒவ்வொருவரின் தரவரிசையும் முந்தைய தரவுடன் மாற்றமும்",
+        rankingDesc: "தேர்ந்தெடுத்த மாதத்திற்கான தரவரிசையும் முந்தைய மாதத்துடன் ஒப்பீடும்",
         rankByLabel: "தரவரிசை அளவுகோல்:",
         rankByTotal: "மொத்த நடவடிக்கைகள்",
         rankByPostsApp: "பதிவு அங்கீகாரம்",
@@ -983,35 +1059,35 @@
         topVoiceLabel: "Top voice",
         actionsWord: "நடவடிக்கைகள்",
         rankingMonthLbl: "மாதாந்திர அறிக்கையைத் தேர்க:",
-        allTimeBadge: "அனைத்து மாதங்கள் • All-Time",
-        allTimeHeading: "அனைத்து மாதங்களின் ஒட்டுமொத்த முடிவுகள் & தரவரிசை (All-Time)",
-        allTimeDesc: "கிடைக்கக்கூடிய அனைத்து நிலைத் தரவுகளையும் ஒன்றிணைத்த மொத்தச் செயற்பாடும் தரவரிசையும்",
-        allTimeSearchPlaceholder: "ஒட்டுமொத்த அட்டவணையில் தேடுக...",
-        allTimeCsv: "All-Time CSV",
-        allTimeColMonths: "அறிக்கைகள்",
-        allTimeTotalRow: "அனைத்து மாதங்களின் மொத்தம் (All-Time Combined)",
-        allTimeSnapshotsCount: n => `${n} அறிக்கைகள் இணைப்பு`,
-        allTimeCaveat: labels => `குறிப்பு: கிடைக்கக்கூடிய அறிக்கைகள் (${labels}) கூட்டப்பட்டு ஒட்டுமொத்த மதிப்புகள் காட்டப்படுகின்றன; rolling windows ஒன்றாக இருக்கலாம்.`,
-        allTimeSumTotal: "மொத்த நடவடிக்கைகள்",
-        allTimeSumPosts: "மொத்தப் பதிவு நடவடிக்கைகள்",
-        allTimeSumPart: "மொத்த உறுப்பினர் நடவடிக்கைகள்",
-        allTimeSumDecline: "மொத்த நிராகரிப்பு விகிதம்"
+        allTimeBadge: "2026 YTD ஒட்டுமொத்த அறிக்கை",
+        allTimeHeading: "2026 முழு ஆண்டு ஒட்டுமொத்த முடிவுகள் (YTD: ஜன–டிச 18)",
+        allTimeDesc: "சரிபார்க்கப்பட்ட 2026 12-மாத அறிக்கைகளில் 9 நிர்வாகிகளின் ஒட்டுமொத்தச் செயற்பாடு",
+        allTimeSearchPlaceholder: "2026 YTD அட்டவணையில் தேடுக...",
+        allTimeCsv: "2026 YTD CSV",
+        allTimeColMonths: "மாதங்கள்",
+        allTimeTotalRow: "2026 மொத்தம் (YTD Combined)",
+        allTimeSnapshotsCount: n => `${n} மாதாந்திர அறிக்கைகள்`,
+        allTimeCaveat: () => "குறிப்பு: 2026 ஜன–நவ கலக்காத 11 மாதங்கள் + டிசம்பர் (நவ 30–டிச 18, 1-நாள் எல்லைக் குறிப்பு) ஒருங்கிணைக்கப்பட்டுள்ளன.",
+        allTimeSumTotal: "2026 YTD மொத்த நடவடிக்கைகள்",
+        allTimeSumPosts: "2026 பதிவு நடவடிக்கைகள்",
+        allTimeSumPart: "2026 உறுப்பினர் நடவடிக்கைகள்",
+        allTimeSumDecline: "2026 எடையிடப்பட்ட நிராகரிப்பு விகிதம்"
       },
       en: {
-        docTitle: "Nattandiya Admins & Moderators Insights Dashboard",
-        hdrTitle: "Nattandiya Admins & Moderators Insights",
+        docTitle: "Nattandiya Admins & Moderators Insights Dashboard (2026)",
+        hdrTitle: "Nattandiya Admins & Moderators Insights (2026)",
         hdrBadge: "Admin Report",
         previewBadge: "Temporary .xlsx Preview",
         backPublic: "Public Insights",
-        snapshotLabel: "Snapshot:",
+        snapshotLabel: "Month:",
         compareActive: "Comparison On",
         compareOff: "Comparison Off",
         vsLabel: "vs.",
         uploadLabel: "Preview .xlsx",
         clearPreview: "Clear Preview",
         shareBtn: "Share with Team",
-        caveatTitle: "Data Caveat:",
-        caveatText: "Facebook Group Insights 'Admins and Moderators' exports do not include explicit start/end window dates, and separate exports may reflect overlapping rolling windows. Treat each entry strictly as a point-in-time snapshot — do not sum multiple snapshots together.",
+        caveatTitle: "Verified Monthly Calendar Data:",
+        caveatText: "Verified Monthly Calendar Data (Jan–Nov 2026 non-overlapping; Dec export: Nov 30–Dec 18, up to 1-day boundary overlap note).",
         kpiTotal: "Total Actions",
         kpiPostsApp: "Posts Approved",
         kpiPostsDec: "Posts Declined",
@@ -1024,10 +1100,10 @@
         partShort: "Members",
         reviewedOf: "reviewed posts",
         ofTotal: "of total",
-        noChanges: "Baseline snapshot",
+        noChanges: "Baseline month",
         insightBadge: "Operational Insights • Volunteer Moderation Team",
         insightHeading: "Moderation Workload Distribution & Team Health Insights",
-        insightPeriodLbl: "Active Snapshot:",
+        insightPeriodLbl: "Active Period:",
         ins1Tag: "⚡ Total Moderation Output",
         ins1Title: "Post Moderation vs. Member Onboarding",
         ins1Foot: "Post vs. Member Split:",
@@ -1040,17 +1116,27 @@
         ins4Tag: "🤝 Role Specialization & Balance",
         ins4Title: "Team Strengths & Gentle Shift Balancing",
         ins4Foot: "Active / Total Accounts:",
-        deltaTitle: "📊 Snapshot-over-Snapshot Shift",
-        deltaNote: "(treat as directional comparison only due to possible rolling-window overlap)",
+        deltaTitle: "📊 Month-over-Month Shift",
+        deltaNote: "(Jan–Nov are full calendar months; Dec export spans Nov 30–Dec 18, 19 days)",
         chart1Tag: "Chart 1 • 5-Column Breakdown",
         chart1Title: "Admin Action Breakdown Across All 5 Moderation Metrics",
         chart1Desc: "Stacked horizontal view of post approvals, declines, removals, and member decisions",
         chart2Tag: "Chart 2 • Role Focus Split",
         chart2Title: "Post Moderation vs. Member Onboarding per Admin",
         chart2Desc: "Highlights which volunteer admins carry post review vs. member welcoming",
-        chart3Tag: "Chart 3 • Snapshot Comparison",
-        chart3Title: "Total Actions: Previous vs. Active Snapshot",
-        chart3Desc: "Side-by-side comparison of total moderation actions across snapshots",
+        trendTag: "2026 12-Month Trajectory",
+        trendTitle: "12-Month Admin Workload & Post Decline Rate Trend",
+        trendDesc: "H1 Lihini-heavy → Jul–Oct balanced team (Top 2: 48.3%–65.5%) → Nov low (466) → Dec tightening (68.9% decline rate)",
+        trendLihini: "Lihini Tharuka Nikawela",
+        trendRest: "Rest of Team (8 Accounts)",
+        trendDeclineRate: "Post Decline Rate %",
+        mileH1: "Lihini-led • Jun peak 2,922",
+        mileQ3: "Balanced • Top 2: 48.3%–65.5%",
+        mileNov: "Low volume • 466 actions",
+        mileDec: "Tightening • 68.9% decline",
+        chart3Tag: "Chart 3 • Month Comparison",
+        chart3Title: "Total Actions: Baseline vs. Active Month",
+        chart3Desc: "Horizontal side-by-side comparison of total moderation actions across any two months",
         tableTitle: "Admins & Moderators Activity Ledger",
         tableDesc: "Click any column header to sort dynamically; search supports Sinhala, Tamil & English",
         searchPlaceholder: "Search admin name or role...",
@@ -1065,7 +1151,7 @@
         colTotal: "Total Actions",
         colShare: "Share %",
         colDRate: "Post Decline %",
-        totalRow: "Snapshot Total",
+        totalRow: "Monthly Total",
         rowsShown: (a, b) => `Showing ${a} of ${b} accounts`,
         sourceNote: (file, sheet) => `Source: ${file} (${sheet})`,
         footerTag: "Community Building Community 🌻",
@@ -1088,7 +1174,7 @@
         ppUnit: "pp",
         rankingBadge: "Monthly Ranking",
         rankingHeading: "Monthly Admins & Moderators Ranking",
-        rankingDesc: "Ranked leaderboard for the selected snapshot with profile avatars and rank shift vs. prior export",
+        rankingDesc: "Ranked leaderboard for the selected month with profile avatars and rank shift vs. baseline month",
         rankByLabel: "Rank by:",
         rankByTotal: "Total Actions",
         rankByPostsApp: "Posts Approved",
@@ -1101,19 +1187,19 @@
         topVoiceLabel: "Top voice",
         actionsWord: "actions",
         rankingMonthLbl: "Select monthly report:",
-        allTimeBadge: "All-Time Combined",
-        allTimeHeading: "All-Time Combined Results & Rankings (All Available Months)",
-        allTimeDesc: "Cumulative moderation totals and rankings across every available monthly snapshot",
-        allTimeSearchPlaceholder: "Search all-time ledger...",
-        allTimeCsv: "All-Time CSV",
-        allTimeColMonths: "Reports",
-        allTimeTotalRow: "All-Time Combined Total",
-        allTimeSnapshotsCount: n => `${n} Snapshots Combined`,
-        allTimeCaveat: labels => `Note: Combines available snapshots (${labels}) to represent all-time recorded activity; rolling-window overlap may exist in Facebook exports.`,
-        allTimeSumTotal: "All-Time Total Actions",
-        allTimeSumPosts: "All-Time Post Actions",
-        allTimeSumPart: "All-Time Member Actions",
-        allTimeSumDecline: "Combined Post Decline Rate"
+        allTimeBadge: "2026 YTD Combined",
+        allTimeHeading: "2026 Full-Year Combined (YTD: Jan–Dec 18)",
+        allTimeDesc: "Verified 2026 cumulative totals and rankings across all 12 monthly exports (9 accounts)",
+        allTimeSearchPlaceholder: "Search 2026 YTD ledger...",
+        allTimeCsv: "2026 YTD CSV",
+        allTimeColMonths: "Months",
+        allTimeTotalRow: "2026 Full-Year Combined Total",
+        allTimeSnapshotsCount: n => `${n} Monthly Reports`,
+        allTimeCaveat: () => "Note: Combines verified non-overlapping Jan–Nov 2026 monthly exports plus Dec export (Nov 30–Dec 18, 1-day boundary overlap note).",
+        allTimeSumTotal: "2026 YTD Total Actions",
+        allTimeSumPosts: "2026 Post Actions",
+        allTimeSumPart: "2026 Member Actions",
+        allTimeSumDecline: "Weighted Post Decline Rate"
       }
     };
 
@@ -1134,6 +1220,7 @@
     const admCharts = {
       stacked: null,
       split: null,
+      monthlyTrend: null,
       compare: null
     };
 
@@ -1478,6 +1565,13 @@
         'adm-chart2-tag': t.chart2Tag,
         'adm-chart2-title': t.chart2Title,
         'adm-chart2-desc': t.chart2Desc,
+        'adm-trend-tag': t.trendTag,
+        'adm-trend-title': t.trendTitle,
+        'adm-trend-desc': t.trendDesc,
+        'adm-mile-h1': t.mileH1,
+        'adm-mile-q3': t.mileQ3,
+        'adm-mile-nov': t.mileNov,
+        'adm-mile-dec': t.mileDec,
         'adm-chart3-tag': t.chart3Tag,
         'adm-chart3-title': t.chart3Title,
         'adm-chart3-desc': t.chart3Desc,
@@ -1719,14 +1813,22 @@
       admRenderDashboard();
     }
 
-    function admToggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
+    function admSyncThemeIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
       const moon = document.getElementById('adm-icon-moon');
       const sun = document.getElementById('adm-icon-sun');
       if (moon && sun) {
         moon.classList.toggle('hidden', isDark);
         sun.classList.toggle('hidden', !isDark);
       }
+    }
+
+    function admToggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('nattandiya_insights_theme', isDark ? 'dark' : 'light');
+      } catch (e) { /* safe ignore */ }
+      admSyncThemeIcons();
       admRenderCharts();
     }
 
@@ -1807,10 +1909,14 @@
       admApplyDeltaBadge('adm-kpi-members-declined-delta', showDelta ? tot.participantsDeclined - bTot.participantsDeclined : null, '', true);
       admApplyDeltaBadge('adm-kpi-top2-delta', showDelta ? tot.top2SharePct - bTot.top2SharePct : null, ` ${t.ppUnit}`, true);
 
-      // Update header & footer source references
+      // Update header & footer source references with exact periodStart -> periodEnd • X days
+      const dayWord = admState.lang === 'si' ? 'දින' : admState.lang === 'ta' ? 'நாட்கள்' : 'days';
+      const periodRange = activeSnap.periodStart && activeSnap.periodEnd
+        ? `${activeSnap.periodStart} → ${activeSnap.periodEnd} • ${activeSnap.daysCount || ''} ${dayWord}`
+        : admGetSnapshotLabel(activeSnap);
       const hdrSub = document.getElementById('adm-hdr-subtitle');
       if (hdrSub) {
-        hdrSub.textContent = `${activeSnap.sourceFile} • ${admGetSnapshotLabel(activeSnap)}`;
+        hdrSub.textContent = `${periodRange} • ${activeSnap.sourceFile}`;
       }
       const srcNote = document.getElementById('adm-source-note');
       if (srcNote) {
@@ -1818,7 +1924,7 @@
       }
       const periodEl = document.getElementById('adm-insights-period');
       if (periodEl) {
-        periodEl.textContent = admGetSnapshotLabel(activeSnap);
+        periodEl.textContent = `${admGetSnapshotLabel(activeSnap)} (${periodRange})`;
       }
     }
 
@@ -1962,6 +2068,43 @@
       }
     }
 
+    function admFormatAxisLabel(name, maxLineLen = 16) {
+      const words = String(name || '').trim().split(/\s+/);
+      const lines = [];
+      let current = '';
+      for (const w of words) {
+        if (!current) {
+          current = w;
+        } else if ((current + ' ' + w).length <= maxLineLen) {
+          current += ' ' + w;
+        } else {
+          lines.push(current);
+          current = w;
+        }
+      }
+      if (current) lines.push(current);
+      return lines.length > 1 ? lines : (lines[0] || '');
+    }
+
+    function admMatchesQuery(r, query) {
+      if (!query) return true;
+      const gRole = (r.profile?.groupRole || '').toLowerCase();
+      const groupSynonyms = gRole === 'admin'
+        ? 'admin පරිපාලක நிர்வாகி'
+        : gRole === 'moderator'
+          ? 'moderator නියාමක நடுவர்'
+          : '';
+      return (
+        r.name.toLowerCase().includes(query) ||
+        r.roleLabel.toLowerCase().includes(query) ||
+        gRole.includes(query) ||
+        groupSynonyms.includes(query) ||
+        (ADM_I18N.si.roles[r.roleKey] || '').toLowerCase().includes(query) ||
+        (ADM_I18N.ta.roles[r.roleKey] || '').toLowerCase().includes(query) ||
+        (ADM_I18N.en.roles[r.roleKey] || '').toLowerCase().includes(query)
+      );
+    }
+
     function admRenderCharts(activeSnap, activeMetrics, baselineSnap, baselineMetrics) {
       if (typeof Chart === 'undefined') return;
       if (!activeSnap) activeSnap = admGetActiveSnapshot();
@@ -1973,9 +2116,10 @@
       const isDark = document.documentElement.classList.contains('dark');
       const gridColor = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.22)';
       const tickColor = isDark ? '#cbd5e1' : '#334155';
+      const isNarrow = window.innerWidth < 560;
 
       const sorted = [...activeMetrics.rows].sort((a, b) => b.totalActions - a.totalActions);
-      const labels = sorted.map(r => r.name);
+      const labels = sorted.map(r => admFormatAxisLabel(r.name, isNarrow ? 15 : 22));
 
       // Update Overall Split Progress Bar
       const tot = activeMetrics.totals;
@@ -2043,6 +2187,7 @@
               },
               tooltip: {
                 callbacks: {
+                  title: items => sorted[items[0]?.dataIndex]?.name || '',
                   footer: items => {
                     const sum = items.reduce((s, it) => s + (it.parsed.x || 0), 0);
                     return `${t.colTotal}: ${admFmtNum(sum)}`;
@@ -2059,7 +2204,7 @@
               y: {
                 stacked: true,
                 grid: { display: false },
-                ticks: { color: tickColor, font: { size: 11, weight: '600' }, autoSkip: false }
+                ticks: { color: tickColor, font: { size: isNarrow ? 10 : 11, weight: '600' }, autoSkip: false }
               }
             }
           }
@@ -2123,8 +2268,111 @@
         });
       }
 
-      // 3. Snapshot Comparison Grouped Bar Chart (Auto-rendered when 2+ snapshots & enabled)
+      // 2B. 12-Month Admin Workload & Post Decline Rate Trend Chart
+      const trendCtx = document.getElementById('admChartMonthlyTrend');
+      if (trendCtx) {
+        const monthlySnaps = (Array.isArray(window.ADMINS_SNAPSHOTS) ? window.ADMINS_SNAPSHOTS : [])
+          .slice()
+          .sort((a, b) => String(a.snapshotDate).localeCompare(String(b.snapshotDate)));
+        const monthStats = monthlySnaps.map(s => {
+          const m = admComputeMetrics(s);
+          const lihini = m.rows.find(r => r.name === 'Lihini Tharuka Nikawela')?.totalActions || 0;
+          const rest = Math.max(0, m.totals.totalActions - lihini);
+          return {
+            snap: s,
+            label: s.isPartial ? `${s.id.slice(5)}* (19d)` : s.id.slice(5),
+            lihini,
+            rest,
+            total: m.totals.totalActions,
+            declineRate: Number(m.totals.postDeclineRate.toFixed(1)),
+            top2Share: Number(m.totals.top2SharePct.toFixed(1))
+          };
+        });
+
+        if (admCharts.monthlyTrend) admCharts.monthlyTrend.destroy();
+        admCharts.monthlyTrend = new Chart(trendCtx, {
+          data: {
+            labels: monthStats.map(ms => ms.label),
+            datasets: [
+              {
+                type: 'bar',
+                label: t.trendLihini,
+                data: monthStats.map(ms => ms.lihini),
+                backgroundColor: monthStats.map(ms => ms.snap.isPartial ? 'rgba(16, 185, 129, 0.55)' : '#10b981'),
+                borderColor: '#059669',
+                borderWidth: monthStats.map(ms => ms.snap.isPartial ? 2 : 0),
+                borderRadius: 4,
+                stack: 'workload',
+                yAxisID: 'y'
+              },
+              {
+                type: 'bar',
+                label: t.trendRest,
+                data: monthStats.map(ms => ms.rest),
+                backgroundColor: monthStats.map(ms => ms.snap.isPartial ? 'rgba(14, 165, 233, 0.55)' : '#0ea5e9'),
+                borderColor: '#0284c7',
+                borderWidth: monthStats.map(ms => ms.snap.isPartial ? 2 : 0),
+                borderRadius: 4,
+                stack: 'workload',
+                yAxisID: 'y'
+              },
+              {
+                type: 'line',
+                label: t.trendDeclineRate,
+                data: monthStats.map(ms => ms.declineRate),
+                borderColor: '#f59e0b',
+                backgroundColor: '#f59e0b',
+                borderWidth: 2.5,
+                tension: 0.3,
+                pointRadius: 3.5,
+                segment: {
+                  borderDash: ctx => (ctx.p1DataIndex === monthStats.length - 1 ? [5, 4] : undefined)
+                },
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: tickColor, boxWidth: 11, font: { size: 11, weight: '600' } }
+              },
+              tooltip: {
+                callbacks: {
+                  title: items => {
+                    const ms = monthStats[items[0]?.dataIndex];
+                    return ms ? `${admGetSnapshotLabel(ms.snap)} (${ms.snap.periodStart}..${ms.snap.periodEnd})` : '';
+                  },
+                  footer: items => {
+                    const ms = monthStats[items[0]?.dataIndex];
+                    return ms ? `${t.colTotal}: ${admFmtNum(ms.total)} • Top 2: ${ms.top2Share}%` : '';
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { stacked: true, grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } },
+              y: { stacked: true, type: 'linear', position: 'left', grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 11 } } },
+              y1: {
+                type: 'linear',
+                position: 'right',
+                min: 0,
+                max: 80,
+                grid: { drawOnChartArea: false },
+                ticks: { color: '#f59e0b', font: { size: 11 }, callback: v => `${v}%` }
+              }
+            }
+          }
+        });
+      }
+
+      // 3. Snapshot Comparison Grouped Horizontal Bar Chart (Mobile-legible for all 8-9 admins)
       const cmpSection = document.getElementById('adm-compare-section');
+      const cmpWrap = document.getElementById('adm-compare-chart-wrap');
       const cmpCtx = document.getElementById('admChartCompare');
       if (cmpSection && cmpCtx) {
         if (baselineSnap && baselineMetrics && admState.showCompare) {
@@ -2134,6 +2382,10 @@
           const baseMap = new Map(baselineMetrics.rows.map(r => [r.name, r]));
           const unionNames = Array.from(new Set([...activeMap.keys(), ...baseMap.keys()]))
             .sort((a, b) => (activeMap.get(b)?.totalActions || 0) - (activeMap.get(a)?.totalActions || 0));
+
+          if (cmpWrap) {
+            cmpWrap.style.height = `${Math.max(280, unionNames.length * 48 + 64)}px`;
+          }
 
           const dTotal = activeMetrics.totals.totalActions - baselineMetrics.totals.totalActions;
           const pill = document.getElementById('adm-compare-pill');
@@ -2148,23 +2400,24 @@
           admCharts.compare = new Chart(cmpCtx, {
             type: 'bar',
             data: {
-              labels: unionNames,
+              labels: unionNames.map(n => admFormatAxisLabel(n, isNarrow ? 15 : 22)),
               datasets: [
                 {
                   label: admGetSnapshotLabel(baselineSnap),
                   data: unionNames.map(n => baseMap.get(n)?.totalActions || 0),
                   backgroundColor: isDark ? 'rgba(148, 163, 184, 0.55)' : 'rgba(100, 116, 139, 0.45)',
-                  borderRadius: 6
+                  borderRadius: 5
                 },
                 {
                   label: admGetSnapshotLabel(activeSnap),
                   data: unionNames.map(n => activeMap.get(n)?.totalActions || 0),
                   backgroundColor: '#10b981',
-                  borderRadius: 6
+                  borderRadius: 5
                 }
               ]
             },
             options: {
+              indexAxis: 'y',
               responsive: true,
               maintainAspectRatio: false,
               interaction: { mode: 'index', intersect: false },
@@ -2175,9 +2428,10 @@
                 },
                 tooltip: {
                   callbacks: {
+                    title: items => unionNames[items[0]?.dataIndex] || '',
                     footer: items => {
                       if (items.length < 2) return '';
-                      const diff = (items[1].parsed.y || 0) - (items[0].parsed.y || 0);
+                      const diff = (items[1].parsed.x || 0) - (items[0].parsed.x || 0);
                       return `Δ: ${admFmtDelta(diff)}`;
                     }
                   }
@@ -2185,12 +2439,12 @@
               },
               scales: {
                 x: {
-                  grid: { display: false },
-                  ticks: { color: tickColor, font: { size: 11, weight: '600' }, autoSkip: false }
-                },
-                y: {
                   grid: { color: gridColor },
                   ticks: { color: tickColor, font: { size: 11 } }
+                },
+                y: {
+                  grid: { display: false },
+                  ticks: { color: tickColor, font: { size: isNarrow ? 10 : 11, weight: '600' }, autoSkip: false }
                 }
               }
             }
@@ -2253,16 +2507,7 @@
       if (!tbody) return;
 
       const query = (document.getElementById('adm-table-search')?.value || '').trim().toLowerCase();
-      const filtered = metrics.rows.filter(r => {
-        if (!query) return true;
-        return (
-          r.name.toLowerCase().includes(query) ||
-          r.roleLabel.toLowerCase().includes(query) ||
-          (ADM_I18N.si.roles[r.roleKey] || '').toLowerCase().includes(query) ||
-          (ADM_I18N.ta.roles[r.roleKey] || '').toLowerCase().includes(query) ||
-          (ADM_I18N.en.roles[r.roleKey] || '').toLowerCase().includes(query)
-        );
-      });
+      const filtered = metrics.rows.filter(r => admMatchesQuery(r, query));
 
       filtered.sort((a, b) => {
         let valA = a[admState.sortKey];
@@ -2449,6 +2694,7 @@
       }
 
       let summary = '';
+      const periodNote = snap.periodStart && snap.periodEnd ? `${snap.periodStart} → ${snap.periodEnd}` : snap.snapshotDate;
       if (admState.lang === 'si') {
         summary =
           `🌻 *නාත්තන්ඩිය පරිපාලක කණ්ඩායම් වාර්තාව (${snapLabel})*\n` +
@@ -2457,7 +2703,7 @@
           `• 👥 සාමාජිකයින්: අනුමත ${admFmtNum(tot.participantsApproved)} | ප්‍රතික්ෂේප ${admFmtNum(tot.participantsDeclined)}\n` +
           `• ⚖️ ඉහළම 2 දෙනාගේ බර: ${admFmtPct(tot.top2SharePct)}${deltaLine}\n\n` +
           `*ප්‍රධාන දායකයින්:*\n${topList}\n\n` +
-          `_සටහන: මෙය ${snap.snapshotDate} දින Snapshot වාර්තාවකි; වෙනත් වාර්තා සමඟ එකතු නොකරන්න._`;
+          `_සත්‍යාපිත මාසික කාලසීමාව: ${periodNote}_`;
       } else if (admState.lang === 'ta') {
         summary =
           `🌻 *நாத்தாண்டியா நிர்வாகக் குழு அறிக்கை (${snapLabel})*\n` +
@@ -2466,7 +2712,7 @@
           `• 👥 உறுப்பினர்கள்: அங்கீகாரம் ${admFmtNum(tot.participantsApproved)} | நிராகரிப்பு ${admFmtNum(tot.participantsDeclined)}\n` +
           `• ⚖️ முதல் 2 பங்கு: ${admFmtPct(tot.top2SharePct)}${deltaLine}\n\n` +
           `*முதன்மை பங்களிப்பாளர்கள்:*\n${topList}\n\n` +
-          `_குறிப்பு: இது ${snap.snapshotDate} நிலைத் தரவு (Snapshot); பிற அறிக்கைகளுடன் கூட்ட வேண்டாம்._`;
+          `_சரிபார்க்கப்பட்ட மாதாந்திர காலம்: ${periodNote}_`;
       } else {
         summary =
           `🌻 *Nattandiya Admin Moderation Summary (${snapLabel})*\n` +
@@ -2475,10 +2721,34 @@
           `• 👥 Members: ${admFmtNum(tot.participantsApproved)} approved | ${admFmtNum(tot.participantsDeclined)} declined\n` +
           `• ⚖️ Top 2 Workload Share: ${admFmtPct(tot.top2SharePct)}${deltaLine}\n\n` +
           `*Top Contributors:*\n${topList}\n\n` +
-          `_Note: Point-in-time snapshot (${snap.snapshotDate}); do not sum across rolling exports._`;
+          `_Verified calendar period: ${periodNote}_`;
       }
 
       admCopyTextSafely(summary, () => admShowToast(t.toastCopied));
+    }
+
+    function admCleanNum(val) {
+      if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+      const cleaned = String(val ?? '').trim().replace(/^["']|["']$/g, '').replace(/,/g, '');
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function admParsePreviewDate(fileName) {
+      let m = String(fileName || '').match(/(\d{4})[-_](\d{1,2})[-_](\d{1,2})/);
+      if (m) {
+        return { iso: `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`, ambiguous: false };
+      }
+      m = String(fileName || '').match(/(\d{1,2})[-_](\d{1,2})[-_](\d{4})/);
+      if (m) {
+        const a = parseInt(m[1], 10);
+        const b = parseInt(m[2], 10);
+        const y = m[3];
+        if (a > 12) return { iso: `${y}-${String(b).padStart(2, '0')}-${String(a).padStart(2, '0')}`, ambiguous: false };
+        if (b > 12) return { iso: `${y}-${String(a).padStart(2, '0')}-${String(b).padStart(2, '0')}`, ambiguous: false };
+        return { iso: `${y}-${String(a).padStart(2, '0')}-${String(b).padStart(2, '0')}`, ambiguous: true };
+      }
+      return { iso: new Date().toISOString().slice(0, 10), ambiguous: false };
     }
 
     function admHandleExcelUpload(event) {
@@ -2501,11 +2771,11 @@
             .filter(r => r.Admin !== undefined && String(r.Admin).trim() !== '')
             .map(r => ({
               name: String(r.Admin).trim(),
-              postsApproved: Number(r['Posts approved']) || 0,
-              postsDeclined: Number(r['Posts declined']) || 0,
-              postsRemoved: Number(r['Posts removed']) || 0,
-              participantsApproved: Number(r['Participants Approved']) || 0,
-              participantsDeclined: Number(r['Participants Declined']) || 0
+              postsApproved: admCleanNum(r['Posts approved']),
+              postsDeclined: admCleanNum(r['Posts declined']),
+              postsRemoved: admCleanNum(r['Posts removed']),
+              participantsApproved: admCleanNum(r['Participants Approved']),
+              participantsDeclined: admCleanNum(r['Participants Declined'])
             }));
 
           if (!parsedAdmins.length) {
@@ -2513,10 +2783,9 @@
             return;
           }
 
-          const dateMatch = file.name.match(/(\d{1,2})-(\d{1,2})-(\d{4})/);
-          const isoDate = dateMatch
-            ? `${dateMatch[3]}-${dateMatch[1].padStart(2, '0')}-${dateMatch[2].padStart(2, '0')}`
-            : new Date().toISOString().slice(0, 10);
+          const parsedDate = admParsePreviewDate(file.name);
+          const isoDate = parsedDate.iso;
+          const dateSuffix = parsedDate.ambiguous ? ' (MM-DD assumed)' : '';
 
           const previewId = `preview-${Date.now()}`;
           admState.previewSnapshots = [
@@ -2527,9 +2796,9 @@
               sheetName: targetSheet,
               isPreview: true,
               labels: {
-                si: `${isoDate} (${file.name})`,
-                ta: `${isoDate} (${file.name})`,
-                en: `${isoDate} (${file.name})`
+                si: `${isoDate}${dateSuffix} (${file.name})`,
+                ta: `${isoDate}${dateSuffix} (${file.name})`,
+                en: `${isoDate}${dateSuffix} (${file.name})`
               },
               admins: parsedAdmins
             }
@@ -2760,14 +3029,7 @@
       }
 
       const query = (document.getElementById('adm-alltime-search')?.value || '').trim().toLowerCase();
-      const filtered = rows.filter(r => {
-        if (!query) return true;
-        return (
-          r.name.toLowerCase().includes(query) ||
-          r.roleLabel.toLowerCase().includes(query) ||
-          (r.profile?.groupRole || '').toLowerCase().includes(query)
-        );
-      });
+      const filtered = rows.filter(r => admMatchesQuery(r, query));
 
       filtered.sort((a, b) => {
         let valA = a[admState.allTimeSortKey];
@@ -2846,21 +3108,21 @@
       const { snaps, rows } = admComputeAllTimeMetrics(admState.allTimeRankBy);
       const escCsv = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
       const headers = [
-        'Snapshots Combined',
-        'All-Time Rank',
+        'Months Combined',
+        '2026 YTD Rank',
         'Admin',
         'Group Role',
-        'Active Reports',
+        'Active Months',
         'Posts approved',
         'Posts declined',
         'Posts removed',
         'Participants Approved',
         'Participants Declined',
-        'All-Time Total Actions',
-        'All-Time Share %',
-        'All-Time Post Decline Rate %'
+        '2026 YTD Total Actions',
+        '2026 YTD Share %',
+        '2026 YTD Post Decline Rate %'
       ];
-      const rangeStr = snaps.map(s => s.snapshotDate).join(' + ');
+      const rangeStr = `${snaps[0]?.periodStart || '2026-01-01'}..${snaps[snaps.length - 1]?.periodEnd || '2026-12-18'}`;
       const sortedRows = [...rows].sort((a, b) => a.rank - b.rank);
       const lines = sortedRows.map(r => [
         rangeStr,
@@ -2883,7 +3145,7 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `Nattandiya_Admins_AllTime_Combined.csv`;
+      link.download = `Nattandiya_Admins_2026_YTD_Combined.csv`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -2907,6 +3169,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      admSyncThemeIcons();
       const list = admGetSnapshots();
       if (list.length) {
         admState.activeSnapshotId = list[list.length - 1].id;
